@@ -5653,7 +5653,7 @@ app.get(
                 Bucket: B2_BUCKET,
                 Prefix: "reports/",
                 ContinuationToken: cursor,
-                MaxKeys: 20
+                MaxKeys: 5
             }));
             const keys = (response.Contents || [])
                 .map(item => item.Key)
@@ -5673,7 +5673,7 @@ app.get(
                 ? Buffer.from(response.NextContinuationToken, "utf8").toString("base64url")
                 : null;
             const withUrls = await withDirectB2ImageUrlsMany(reports);
-            return res.json({ success: true, reports: withUrls, nextCursor: nextToken, pageSize: 20 });
+            return res.json({ success: true, reports: withUrls, nextCursor: nextToken, pageSize: 5 });
         } catch (error) {
             console.error("Admin Reports Page Error:", error?.message || error);
             return res.status(500).json({ error: "Rapoartele nu au putut fi încărcate din Backblaze." });
