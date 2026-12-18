@@ -22593,32 +22593,39 @@ const query =
             const reports = await fetchAllAdminReportsPaged();
             if (!reports.length) throw new Error("Nu există rapoarte de descărcat.");
 
+            // Grupăm rapoartele după autor, astfel încât exportul să afișeze
+            // o singură linie pentru fiecare membru, nu fiecare raport separat.
+            const members = new Map();
+            for (const report of reports) {
+                const rawName = String(report.authorName || report.authorUsername || "Necunoscut").trim();
+                const callsignMatch = rawName.match(/^\[([^\]]+)\]\s*/);
+                const callsign = report.authorCallsign || report.callsign || (callsignMatch ? callsignMatch[1] : "");
+                const name = callsignMatch ? rawName.slice(callsignMatch[0].length).trim() : rawName;
+                const authorId = String(report.authorId || report.author_id || report.authorUsername || "-");
+                const key = authorId !== "-" ? authorId : `${callsign}|${name}`;
+                if (!members.has(key)) {
+                    members.set(key, { callsign, name, id: authorId, count: 0 });
+                }
+                members.get(key).count += 1;
+                if (!members.get(key).callsign && callsign) members.get(key).callsign = callsign;
+                if ((!members.get(key).name || members.get(key).name === "Necunoscut") && name) members.get(key).name = name;
+            }
+
+            const sortedMembers = [...members.values()].sort((a, b) =>
+                a.name.localeCompare(b.name, "ro")
+            );
             const lines = [
-                "RAPOARTE POLIȚIE",
+                "RAPOARTE POLIȚIE — CENTRALIZATOR PE MEMBRI",
                 `Total rapoarte: ${reports.length}`,
+                `Total membri: ${sortedMembers.length}`,
                 `Export generat: ${new Date().toLocaleString("ro-RO")}`,
                 "=".repeat(70),
                 ""
             ];
-            // Exportul este generat în browser din toate paginile încărcate,
-            // fără un endpoint server-side care ar încerca să citească 1.000+ fișiere într-o singură execuție.
-            for (const report of [...reports].sort((a, b) => Number(b.reportNumber || 0) - Number(a.reportNumber || 0))) {
-                lines.push(
-                    `RAPORT #${report.reportNumber || "-"}`,
-                    `Titlu: ${report.title || "Raport"}`,
-                    `Tip: ${report.type || "-"}`,
-                    `Autor: ${report.authorName || "Necunoscut"}`,
-                    `Utilizator: ${report.authorUsername || "-"}`,
-                    `Grad: ${report.authorRank || "-"}`,
-                    `Data: ${report.createdAtFormatted || report.createdAt || "-"}`,
-                    `ID: ${report.id || "-"}`,
-                    "Descriere:",
-                    String(report.description || "-"),
-                    report.coOrganizer ? `Co-organizator: ${report.coOrganizer}` : "",
-                    report.images?.length ? `Număr imagini: ${report.images.length}` : "",
-                    "-".repeat(70),
-                    ""
-                );
+
+            for (const member of sortedMembers) {
+                const callsign = member.callsign ? `[${member.callsign}]` : "[FĂRĂ CALLSIGN]";
+                lines.push(`${callsign} ${member.name} (ID: ${member.id}) - ${member.count} RAPOARTE`);
             }
             const blob = new Blob(["\uFEFF" + lines.filter(line => line !== null && line !== undefined).join("\r\n")], {
                 type: "text/plain;charset=utf-8"
