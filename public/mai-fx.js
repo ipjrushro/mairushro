@@ -41,7 +41,6 @@
     scene.innerHTML = '<canvas id="maiCanvas"></canvas><div class="mai-scanline"></div><div class="mai-vignette"></div>';
     body.insertBefore(scene, body.firstChild);
 
-    var bar = d.createElement('div'); bar.className = 'mai-sirenbar'; body.appendChild(bar);
     var spot = d.createElement('div'); spot.id = 'maiSpot'; body.appendChild(spot);
 
     var cv = d.getElementById('maiCanvas');
@@ -227,18 +226,12 @@
 
       // girofare (două surse sus: roșu stânga, albastru dreapta)
       if (!lite) {
-        var ba = isDash ? .10 : .17, len = Math.max(W, H) * 1.05;
+        var ba = isDash ? .06 : .10, len = Math.max(W, H) * 1.05;
         var flashR = Math.max(0, Math.sin(t * 4.8)), flashB = Math.max(0, Math.sin(t * 4.8 + Math.PI));
-        beam(W * .08, -10, t * 1.9, len, .17, '255,45,85', ba);
-        beam(W * .08, -10, t * 1.9 + Math.PI, len, .17, '255,45,85', ba);
-        beam(W * .92, -10, -t * 1.9 + 1.4, len, .17, '47,140,255', ba * 1.15);
-        beam(W * .92, -10, -t * 1.9 + 1.4 + Math.PI, len, .17, '47,140,255', ba * 1.15);
-        var rg = ctx.createRadialGradient(W * .08, 0, 0, W * .08, 0, 360);
-        rg.addColorStop(0, 'rgba(255,45,85,' + (.05 + .22 * flashR) * (isDash ? .55 : 1) + ')'); rg.addColorStop(1, 'rgba(255,45,85,0)');
-        ctx.fillStyle = rg; ctx.fillRect(0, 0, 520, 420);
-        var bg = ctx.createRadialGradient(W * .92, 0, 0, W * .92, 0, 360);
-        bg.addColorStop(0, 'rgba(47,140,255,' + (.05 + .24 * flashB) * (isDash ? .55 : 1) + ')'); bg.addColorStop(1, 'rgba(47,140,255,0)');
-        ctx.fillStyle = bg; ctx.fillRect(W - 520, 0, 520, 420);
+        beam(W * .08, -10, t * .55, len, .17, '255,45,85', ba);
+        beam(W * .08, -10, t * .55 + Math.PI, len, .17, '255,45,85', ba);
+        beam(W * .92, -10, -t * .55 + 1.4, len, .17, '47,140,255', ba * 1.15);
+        beam(W * .92, -10, -t * .55 + 1.4 + Math.PI, len, .17, '47,140,255', ba * 1.15);
       }
 
       // poliedre / glob
@@ -246,8 +239,8 @@
       if (isDash) {
         drawIco(W * .93, H * .86, Math.min(H * .3, 240), t, '56,214,255', pa, '120,200,255');
       } else {
-        var R = Math.min(H * .27, 240);
-        drawIco(W * .08 - mx * 18, H * .38 - my * 12, R, t, '56,170,255', pa, '120,200,255');
+        var R = Math.min(H * .22, 200);
+        drawIco(W * .045 - mx * 18, H * .30 - my * 12, R, t, '56,170,255', pa, '120,200,255');
         drawGlobe(W * .92 - mx * 18, H * .38 - my * 12, R * .5, t, '242,183,29', pa * 1.25);
       }
 

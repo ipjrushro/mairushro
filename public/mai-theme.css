@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 /* =====================================================================
    MAI · POLIȚIA ROMÂNĂ × DIICOT — "COMMAND 3D" THEME LAYER
    Strat vizual comun pentru index.html și dashboard.html.
@@ -40,33 +41,12 @@
 @keyframes maiScan{to{transform:translateY(calc(100vh + 280px))}}
 
 body.v8-light-mode #maiScene,
-body.v8-light-mode .mai-sirenbar,
 body.v8-light-mode #maiSpot{display:none!important}
 
 /* strat frontal (doar pagina principală): girofare, particule, poliedre peste hero */
 #maiFront{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.9}
 #maiFront canvas{width:100%;height:100%;display:block}
 body.v8-light-mode #maiFront{display:none}
-
-/* bară de girofar (roșu / albastru) lipită sus */
-.mai-sirenbar{
-  position:fixed;left:0;right:0;top:0;height:3px;z-index:100000;pointer-events:none;
-}
-.mai-sirenbar:before,.mai-sirenbar:after{
-  content:"";position:absolute;top:0;height:100%;width:50%;
-}
-.mai-sirenbar:before{
-  left:0;background:linear-gradient(90deg,transparent,var(--mai-red) 40%,#ff8aa0);
-  box-shadow:0 0 22px 3px rgba(255,45,85,.75),0 6px 34px 4px rgba(255,45,85,.35);
-  animation:maiFlashA 1.3s steps(1,end) infinite;
-}
-.mai-sirenbar:after{
-  right:0;background:linear-gradient(270deg,transparent,var(--mai-blue) 40%,#9ccaff);
-  box-shadow:0 0 22px 3px rgba(47,140,255,.8),0 6px 34px 4px rgba(47,140,255,.4);
-  animation:maiFlashB 1.3s steps(1,end) infinite;
-}
-@keyframes maiFlashA{0%{opacity:1}12%{opacity:.15}24%{opacity:1}36%{opacity:.15}50%,100%{opacity:.08}}
-@keyframes maiFlashB{0%,50%{opacity:.08}62%{opacity:1}74%{opacity:.15}86%{opacity:1}98%,100%{opacity:.15}}
 
 /* lumină care urmărește cursorul */
 #maiSpot{
@@ -448,7 +428,7 @@ body.mai-dash .dashboard-section.active>*{animation:none!important}
    6. ACCESIBILITATE + MOBIL
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion:reduce){
-  .mai-scanline,.mai-radar,.mai-tape-track,.mai-sirenbar:before,.mai-sirenbar:after{animation:none!important}
+  .mai-scanline,.mai-radar,.mai-tape-track{animation:none!important}
   body.mai3d *,body.mai3d *:before,body.mai3d *:after{animation-duration:.001s!important;animation-iteration-count:1!important}
 }
 @media (max-width:900px){
@@ -457,3 +437,155 @@ body.mai-dash .dashboard-section.active>*{animation:none!important}
   .mai-tape{height:30px;margin-bottom:70px}
   .mai-tape-track{font-size:10px}
 }
+
+
+/* =====================================================================
+   7. REDESIGN V2 — „TACTICAL HUD"
+   Panouri unghiulare cu colțuri de reticul, tipografie nouă (Rajdhani +
+   JetBrains Mono), butoane tăiate în unghi, câmpuri și tabele refăcute.
+   ===================================================================== */
+:root{
+  --mai-head:'Rajdhani','Oswald','Inter',sans-serif;
+  --mai-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --mai-line:rgba(86,190,255,.55);
+  /* colțuri de reticul (8 straturi de fundal) */
+  --brk:
+    linear-gradient(var(--mai-line),var(--mai-line)) 0 0/18px 2px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 0 0/2px 18px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 100% 0/18px 2px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 100% 0/2px 18px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 0 100%/18px 2px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 0 100%/2px 18px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 100% 100%/18px 2px no-repeat,
+    linear-gradient(var(--mai-line),var(--mai-line)) 100% 100%/2px 18px no-repeat;
+  --mai-grain:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);
+}
+
+/* ---------- tipografie ---------- */
+body.mai3d :is(h1,h2,h3,.title,.brand b,.sidebar-brand strong,.section-title h1,.section-title h2,.nexus-command-heading h1,.moduleText b,.notice h3,.penalNr,.regSeal,.hubCore){
+  font-family:var(--mai-head)!important;letter-spacing:.06em;
+}
+body.mai3d :is(h1,.title,.section-title h1,.nexus-command-heading h1){font-weight:700!important;text-transform:uppercase}
+body.mai3d :is(.eyebrow,.nexus-eyebrow,.sidebar-group-title,.noticeTag,.command-name,.department-name,.nexus-panel-index,.nexus-metric-code,.nexus-map-coords,.v5-search-wrap kbd,.stat-card small,.mini,.badge,.ey,.regCount,.nexus-live-label,time){
+  font-family:var(--mai-mono)!important;letter-spacing:.12em;
+}
+body.mai3d :is(.stat-card b,.v5-stat-card b,.nexus-metric b,.hero-clock b,.nexus-clock b,.stat b,.penalSanction b,.leave-balance-card b){
+  font-family:var(--mai-head)!important;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+}
+
+/* ---------- panouri și carduri: formă nouă ---------- */
+body.mai-dash:not(.v8-light-mode) :is(.dashboard-panel,.nexus-map-panel,.nexus-profile-panel,.nexus-quick-panel,.nexus-system-panel,.v4-panel,.stat-card,.v5-stat-card,.home-action-card,.personnel-card,.report-card,.event-card,.profile-card,.admin-home-card,.leave-balance-card,.nexus-metric,.guide-step,.report-type-option,.complaint-detail-people,.profile-v4-identity,.report-field-card,.callsign-input-card,.test-manager-header),
+body.mai-home :is(.notice,.member,.penalArticle,.regCard,.respCard,.appsReviewCard,.sideCard,.deptCard,.stat,.penalSide,.regNav,.penalMain,.regMain,.appsPanel,.moduleShell,.respGroup){
+  border-radius:6px!important;
+  border:1px solid rgba(86,160,255,.16)!important;
+  background:
+    var(--brk),
+    var(--mai-grain),
+    linear-gradient(155deg,rgba(11,26,50,.80),rgba(3,9,20,.90))!important;
+  box-shadow:0 22px 56px rgba(0,0,0,.5),inset 0 1px 0 rgba(160,205,255,.10),inset 0 0 40px rgba(20,80,180,.05)!important;
+}
+body.mai-dash:not(.v8-light-mode) :is(.dashboard-panel,.stat-card,.v5-stat-card,.home-action-card,.personnel-card,.report-card,.event-card,.admin-home-card,.nexus-metric):hover,
+body.mai-home :is(.notice,.member,.penalArticle,.regCard,.respCard):hover{
+  --mai-line:rgba(56,214,255,.95);
+}
+/* DIICOT / aurii pe elementele marcate */
+body.mai-home .diicot :is(.heroInner){--mai-line:rgba(242,183,29,.7)}
+body.mai-home .heroInner{
+  border-radius:6px!important;
+  background:var(--brk),linear-gradient(155deg,rgba(6,16,34,.72),rgba(2,6,14,.82))!important;
+  border:1px solid rgba(86,160,255,.2)!important;
+}
+body.mai-home .diicot .heroInner{background:var(--brk),linear-gradient(155deg,rgba(26,18,4,.72),rgba(8,5,1,.84))!important;border-color:rgba(242,183,29,.26)!important}
+
+/* module index: imagine + reticul */
+body.mai-home .module{border-radius:6px!important}
+body.mai-home .module:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--brk);opacity:.9}
+body.mai-home .moduleIcon{border-radius:4px!important}
+body.mai-home .moduleText b{font-size:22px;text-transform:uppercase}
+body.mai-home .moduleText span{font-family:var(--mai-mono);font-size:10px;letter-spacing:.04em}
+
+/* ---------- butoane unghiulare ---------- */
+body.mai3d :is(.cta,.primary-btn,.gold-btn,.appsSubmit,.report-submit-btn,.leadership-action-btn,.tab,.respTab,.appsTab,.appsReviewDeptBtn){
+  border-radius:0!important;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  font-family:var(--mai-head)!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase;
+}
+body.mai3d :is(.primary-btn,.gold-btn,.appsSubmit,.report-submit-btn,.cta:not(.applyCta)):not(:disabled):hover{box-shadow:none!important;filter:brightness(1.18) saturate(1.15)}
+body.mai-home .cta:not(.applyCta){animation:none}
+body.mai-home .police .cta:not(.applyCta){background:linear-gradient(135deg,#1768e8,#38a8ff)!important;color:#fff!important}
+body.mai-home .diicot .cta:not(.applyCta){background:linear-gradient(135deg,#c58a0a,#ffd25a)!important;color:#1a1100!important}
+body.mai-home .cta{height:56px}
+
+/* ---------- câmpuri de formular ---------- */
+body.mai3d :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){
+  border-radius:3px!important;
+  background:rgba(4,12,26,.82)!important;
+  border:1px solid rgba(86,160,255,.2)!important;
+  border-bottom:2px solid rgba(56,214,255,.5)!important;
+  font-family:var(--mai-mono);font-size:12.5px;letter-spacing:.02em;
+}
+body.mai3d :is(input,textarea)::placeholder{color:#5d7391!important;font-family:var(--mai-mono);font-size:11.5px}
+
+/* ---------- navigare ---------- */
+body.mai-dash:not(.v8-light-mode) .command-sidebar{border-radius:10px!important}
+body.mai-dash .sidebar-link{border-radius:5px!important}
+body.mai-dash .sidebar-group-title{color:#4f6e99!important}
+body.mai-dash :is(.v5-search-wrap,.v5-grid-btn,.v8-notification-btn){border-radius:5px!important;background:rgba(6,16,34,.7)!important;border:1px solid rgba(86,160,255,.2)!important}
+body.mai-dash .v5-search-wrap kbd{border-radius:3px;border:1px solid rgba(86,190,255,.3);color:#7fb8ff}
+
+body.mai-home header{border-radius:0}
+body.mai-home .account{border-radius:5px!important;background:rgba(6,16,34,.7)!important;border:1px solid rgba(86,160,255,.25)!important}
+body.mai-home .brandLogo{border-radius:6px!important}
+body.mai-home .brand b{font-size:24px;letter-spacing:.2em}
+
+/* ---------- titluri de secțiune: etichetă tip „// SECȚIUNE" ---------- */
+body.mai-dash .section-title{position:relative;padding-left:18px}
+body.mai-dash .section-title:before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:0;
+  background:linear-gradient(180deg,var(--mai-cyan),var(--mai-blue) 60%,var(--mai-red));
+  box-shadow:0 0 16px rgba(56,214,255,.6);
+}
+body.mai-dash .section-title span{font-family:var(--mai-mono)!important;color:#58b8ff!important;letter-spacing:.2em}
+body.mai-home .newsTitle h2{font-size:30px;text-transform:uppercase}
+body.mai-home .newsTitle i{border-radius:0;width:12px;height:12px;background:var(--mai-red)!important;box-shadow:0 0 14px var(--mai-red);transform:rotate(45deg)}
+
+/* ---------- tabele ---------- */
+body.mai-dash .command-table{border-collapse:separate;border-spacing:0 4px}
+body.mai-dash .command-table tbody tr{background:rgba(8,20,40,.6)}
+body.mai-dash .command-table td{border-top:1px solid rgba(86,160,255,.08)!important;border-bottom:1px solid rgba(86,160,255,.08)!important}
+body.mai-dash .command-table thead th{font-family:var(--mai-mono)!important;font-size:9px!important;letter-spacing:.2em!important}
+
+/* ---------- insigne / statusuri ---------- */
+body.mai3d :is(.docs-rank-badge,.profile-rank-badge,.rank,.rankChip,.noticeTag,.hero-rank){
+  border-radius:2px!important;font-family:var(--mai-mono)!important;letter-spacing:.14em!important;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+
+/* ---------- modale ---------- */
+body.mai3d .modal :is(.modal-card,.modal-box,.modal-content,.modal-dialog){
+  border-radius:6px!important;
+  background:var(--brk),linear-gradient(155deg,rgba(9,20,40,.97),rgba(3,8,18,.98))!important;
+  border:1px solid rgba(86,160,255,.28)!important;
+}
+
+/* ---------- hero index: grilă tactică peste imagini ---------- */
+body.mai-home .hero:after{
+  content:"";position:absolute;inset:76px 0 0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(rgba(86,160,255,.045) 1px,transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg,rgba(86,160,255,.045) 1px,transparent 1px) 0 0/64px 64px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+}
+body.mai-home .title{font-size:clamp(54px,6vw,92px)!important;line-height:.95!important;font-weight:700!important}
+body.mai-home .desc{font-family:var(--mai-mono);font-size:12.5px!important;letter-spacing:.01em;color:#9fb4d1!important}
+body.mai-home .eyebrow{border-radius:2px!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+/* câmpuri incluse în containere deja stilizate: fără chenar dublu */
+body.mai3d :is(.v5-search-wrap,.v9-input-wrap) input{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+body.mai3d :is(.v5-search-wrap,.v9-input-wrap) input:focus{box-shadow:none!important}
+/* linia de sub header: doar albastru/cyan */
+body.mai-home header:after{background:linear-gradient(90deg,transparent,var(--mai-blue),var(--mai-cyan),var(--mai-blue),transparent)!important;background-size:200% 100%}
+body.mai3d .brandLogo,body.mai3d .police-mark{animation:none!important}
+
+body.mai3d.mai3d :is(.v5-search-wrap,.v9-input-wrap) input:not([type=checkbox]):not([type=radio]):not([type=file]){border:0!important;border-bottom:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
