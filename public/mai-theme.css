@@ -1,0 +1,459 @@
+/* =====================================================================
+   MAI · POLIȚIA ROMÂNĂ × DIICOT — "COMMAND 3D" THEME LAYER
+   Strat vizual comun pentru index.html și dashboard.html.
+   Nu modifică logica: doar aspect, animații și efecte 3D.
+   Se încarcă ULTIMUL în pagină și folosește prefixul body.mai3d.
+   ===================================================================== */
+
+:root{
+  --mai-blue:#2f8cff;
+  --mai-blue-2:#74adff;
+  --mai-cyan:#38d6ff;
+  --mai-red:#ff2d55;
+  --mai-gold:#f2b71d;
+  --mai-gold-2:#ffd978;
+  --mai-ink:#020611;
+}
+
+/* ---------------------------------------------------------------------
+   1. SCENA 3D DE FUNDAL (canvas + vignetă) ȘI ELEMENTE GLOBALE
+   --------------------------------------------------------------------- */
+#maiScene{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 50% -12%,rgba(34,96,214,.30),transparent 62%),
+    radial-gradient(800px 520px at 100% 100%,rgba(255,45,85,.10),transparent 62%),
+    radial-gradient(800px 520px at 0 100%,rgba(47,140,255,.15),transparent 62%),
+    linear-gradient(180deg,#020611 0%,#040b19 55%,#02050c 100%);
+}
+#maiCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mai-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 42%,transparent 46%,rgba(0,0,0,.58) 100%);
+}
+/* linie de scanare care coboară încet peste toată pagina */
+.mai-scanline{
+  position:absolute;left:0;right:0;height:140px;top:-140px;
+  background:linear-gradient(180deg,transparent,rgba(56,214,255,.05),rgba(56,214,255,.10),rgba(56,214,255,.05),transparent);
+  animation:maiScan 9s linear infinite;
+}
+@keyframes maiScan{to{transform:translateY(calc(100vh + 280px))}}
+
+body.v8-light-mode #maiScene,
+body.v8-light-mode .mai-sirenbar,
+body.v8-light-mode #maiSpot{display:none!important}
+
+/* strat frontal (doar pagina principală): girofare, particule, poliedre peste hero */
+#maiFront{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+#maiFront canvas{width:100%;height:100%;display:block}
+body.v8-light-mode #maiFront{display:none}
+
+/* bară de girofar (roșu / albastru) lipită sus */
+.mai-sirenbar{
+  position:fixed;left:0;right:0;top:0;height:3px;z-index:100000;pointer-events:none;
+}
+.mai-sirenbar:before,.mai-sirenbar:after{
+  content:"";position:absolute;top:0;height:100%;width:50%;
+}
+.mai-sirenbar:before{
+  left:0;background:linear-gradient(90deg,transparent,var(--mai-red) 40%,#ff8aa0);
+  box-shadow:0 0 22px 3px rgba(255,45,85,.75),0 6px 34px 4px rgba(255,45,85,.35);
+  animation:maiFlashA 1.3s steps(1,end) infinite;
+}
+.mai-sirenbar:after{
+  right:0;background:linear-gradient(270deg,transparent,var(--mai-blue) 40%,#9ccaff);
+  box-shadow:0 0 22px 3px rgba(47,140,255,.8),0 6px 34px 4px rgba(47,140,255,.4);
+  animation:maiFlashB 1.3s steps(1,end) infinite;
+}
+@keyframes maiFlashA{0%{opacity:1}12%{opacity:.15}24%{opacity:1}36%{opacity:.15}50%,100%{opacity:.08}}
+@keyframes maiFlashB{0%,50%{opacity:.08}62%{opacity:1}74%{opacity:.15}86%{opacity:1}98%,100%{opacity:.15}}
+
+/* lumină care urmărește cursorul */
+#maiSpot{
+  position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;
+  z-index:44;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(70,160,255,.13),rgba(70,160,255,.05) 38%,transparent 68%);
+  mix-blend-mode:screen;will-change:transform;
+}
+#maiSpot.on{opacity:1}
+
+/* reflexie (glare) peste cardul înclinat 3D */
+#maiGlare{
+  position:fixed;left:0;top:0;width:0;height:0;z-index:45;pointer-events:none;opacity:0;
+  transition:opacity .25s;mix-blend-mode:soft-light;overflow:hidden;
+  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.62),rgba(130,190,255,.2) 42%,transparent 72%);
+}
+#maiGlare.on{opacity:1}
+
+/* ---------------------------------------------------------------------
+   2. ÎNCLINARE 3D A CARDURILOR + INTRARE ANIMATĂ
+   --------------------------------------------------------------------- */
+body.mai3d .mai-tilting{
+  transform:perspective(900px) rotateX(var(--mai-rx,0deg)) rotateY(var(--mai-ry,0deg)) scale(1.014)!important;
+  transition:transform .09s linear,box-shadow .3s ease,border-color .3s ease!important;
+  will-change:transform;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.55),
+    0 0 0 1px rgba(56,214,255,.22),
+    0 0 42px rgba(47,140,255,.28)!important;
+  border-color:rgba(86,190,255,.5)!important;
+  animation:maiEdge 2.4s ease-in-out infinite;
+}
+body.mai3d .mai-tilt-rest{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease!important}
+@keyframes maiEdge{
+  0%,100%{box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(56,214,255,.24),0 0 44px rgba(47,140,255,.34)}
+  50%{box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,80,110,.26),0 0 44px rgba(255,45,85,.26)}
+}
+.mai-enter{animation:maiRise .7s cubic-bezier(.2,.85,.2,1) backwards;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes maiRise{
+  from{opacity:0;transform:perspective(900px) translateY(34px) rotateX(-12deg) scale(.97);filter:blur(5px)}
+  to{opacity:1;transform:none;filter:none}
+}
+
+/* ---------------------------------------------------------------------
+   3. ELEMENTE COMUNE: scrollbar, selecție, focus, butoane
+   --------------------------------------------------------------------- */
+body.mai3d ::selection{background:rgba(47,140,255,.45);color:#fff}
+body.mai3d *{scrollbar-width:thin;scrollbar-color:#2a4a82 transparent}
+body.mai3d ::-webkit-scrollbar{width:9px;height:9px}
+body.mai3d ::-webkit-scrollbar-track{background:transparent}
+body.mai3d ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2f8cff,#17407f);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+body.mai3d ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#38d6ff,#2f8cff);background-clip:padding-box}
+
+body.mai3d :is(input,select,textarea):focus{
+  outline:none!important;
+  border-color:rgba(56,214,255,.65)!important;
+  box-shadow:0 0 0 3px rgba(47,140,255,.2),0 0 26px rgba(47,140,255,.28)!important;
+}
+body.mai3d :is(button,.cta,.primary-btn,.gold-btn,.appsSubmit,.tab,.respTab,.appsTab){
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,filter .3s ease,background .3s ease,border-color .3s ease!important;
+}
+body.mai3d :is(.primary-btn,.gold-btn,.appsSubmit,.report-submit-btn,.cta:not(.applyCta)):not(:disabled):hover{
+  transform:translateY(-3px) scale(1.02)!important;
+  filter:brightness(1.12) saturate(1.1);
+  box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 34px rgba(47,140,255,.45)!important;
+}
+body.mai3d :is(.primary-btn,.gold-btn,.appsSubmit,.report-submit-btn,.cta:not(.applyCta)):not(:disabled):active{transform:translateY(0) scale(.99)!important}
+
+/* puls luminos discret pe punctul „online” */
+body.mai3d .online,body.mai3d .nexus-live-dot{animation:maiPulse 1.8s ease-in-out infinite}
+@keyframes maiPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.6}}
+
+/* ---------------------------------------------------------------------
+   4. PAGINA PRINCIPALĂ (index.html) — HUB MAI
+   --------------------------------------------------------------------- */
+html.mai-root{background:#020611!important;background-image:none!important}
+body.mai3d:not(.v8-light-mode){background:transparent!important}
+body.mai-home{background:transparent}
+body.mai-home #fx,body.mai-home #maiCursorGlow{display:none!important}
+body.mai-home .noise{opacity:.07}
+body.mai-home .nxAurora{opacity:.55}
+
+/* header sticlă + linie de girofar */
+body.mai-home header{
+  background:linear-gradient(180deg,rgba(2,8,20,.88),rgba(2,8,20,.62))!important;
+  border-bottom:1px solid rgba(86,160,255,.18)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.45),0 1px 0 rgba(56,214,255,.12);
+}
+body.mai-home header:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--mai-red),var(--mai-blue),var(--mai-gold),var(--mai-blue),var(--mai-red),transparent);
+  background-size:200% 100%;animation:maiBorderRun 6s linear infinite;opacity:.85;
+}
+@keyframes maiBorderRun{to{background-position:200% 0}}
+body.mai-home .brandLogo{
+  box-shadow:0 0 0 1px rgba(86,160,255,.25),0 0 30px rgba(47,140,255,.35),inset 0 0 18px rgba(47,140,255,.15);
+  animation:maiLogoGlow 3.2s ease-in-out infinite;
+}
+@keyframes maiLogoGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(86,160,255,.3),0 0 26px rgba(47,140,255,.45)}
+  50%{box-shadow:0 0 0 1px rgba(255,80,110,.35),0 0 26px rgba(255,45,85,.4)}
+}
+body.mai-home .brand b{
+  background:linear-gradient(90deg,#fff,#9ccaff,#fff);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 5s linear infinite;
+}
+@keyframes maiShift{to{background-position:200% 0}}
+
+/* HERO: două agenții cu parallax 3D */
+body.mai-home .hero{perspective:1500px}
+body.mai-home .agency{--px:0;--py:0}
+body.mai-home .agencyBg{
+  transition:transform .7s cubic-bezier(.16,.8,.2,1)!important;
+  transform:translate3d(calc(var(--px) * -26px),calc(var(--py) * -18px),0) scale(1.08)!important;
+}
+body.mai-home .agency:hover .agencyBg{transform:translate3d(calc(var(--px) * -26px),calc(var(--py) * -18px),0) scale(1.12)!important}
+body.mai-home .police .shade{
+  background:
+    linear-gradient(90deg,rgba(2,6,16,.97),rgba(3,14,34,.72)),
+    radial-gradient(circle at 75% 44%,rgba(25,126,255,.34),transparent 40%)!important;
+}
+body.mai-home .heroInner{
+  transform-style:flat;
+  transform:perspective(1200px) rotateY(calc(var(--px) * 7deg)) rotateX(calc(var(--py) * -5deg));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+}
+body.mai-home .police .heroInner{box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 70px rgba(47,140,255,.16),inset 0 1px 0 rgba(160,205,255,.12)}
+body.mai-home .diicot .heroInner{box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 70px rgba(242,183,29,.14),inset 0 1px 0 rgba(255,225,150,.12)}
+
+body.mai-home .heroLogo{
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  transform:translate3d(calc(var(--px) * -22px),calc(var(--py) * -16px),0);
+  animation:maiFloat 6s ease-in-out infinite;
+}
+body.mai-home .police .heroLogo{filter:drop-shadow(0 0 22px rgba(47,140,255,.65)) drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+body.mai-home .diicot .heroLogo{filter:drop-shadow(0 0 22px rgba(242,183,29,.6)) drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+@keyframes maiFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+
+body.mai-home .title{transition:transform .35s cubic-bezier(.2,.8,.2,1);text-shadow:0 8px 34px rgba(0,0,0,.6)}
+body.mai-home .police .title span{
+  background:linear-gradient(90deg,#1f7bff,#4da3ff,#9ccaff,#38d6ff,#1f7bff);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 5.5s linear infinite;
+  filter:drop-shadow(0 0 18px rgba(47,140,255,.45));
+}
+body.mai-home .diicot .title{
+  background:linear-gradient(90deg,#f2b71d,#ffe9a6,#fff6d6,#f2b71d);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 5.5s linear infinite;
+  filter:drop-shadow(0 0 18px rgba(242,183,29,.4));
+}
+body.mai-home .eyebrow{box-shadow:0 0 26px rgba(47,140,255,.18)}
+body.mai-home .diicot .eyebrow{box-shadow:0 0 26px rgba(242,183,29,.18)}
+body.mai-home .accent{box-shadow:0 0 18px currentColor;animation:maiAccent 2.6s ease-in-out infinite}
+@keyframes maiAccent{0%,100%{width:56px}50%{width:110px}}
+
+/* buton secundar DIICOT lizibil (era aproape invizibil) */
+body.mai-home .diicot .applyCta{
+  color:#ffd978!important;border-color:rgba(242,183,29,.5)!important;
+  background:linear-gradient(145deg,rgba(242,183,29,.12),rgba(30,20,4,.6))!important;
+}
+body.mai-home .diicot .applyCta:hover{background:rgba(242,183,29,.22)!important;box-shadow:0 0 34px rgba(242,183,29,.3)!important}
+body.mai-home .police .applyCta{border-color:rgba(86,160,255,.4)!important}
+body.mai-home .police .applyCta:hover{background:rgba(47,140,255,.18)!important;box-shadow:0 0 34px rgba(47,140,255,.3)!important}
+
+body.mai-home .cta:not(.applyCta){animation:maiBreath 3s ease-in-out infinite}
+body.mai-home .police .cta:not(.applyCta){--mai-glow:47,140,255}
+body.mai-home .diicot .cta:not(.applyCta){--mai-glow:242,183,29}
+@keyframes maiBreath{
+  0%,100%{box-shadow:0 10px 30px rgba(var(--mai-glow,47,140,255),.28)}
+  50%{box-shadow:0 14px 46px rgba(var(--mai-glow,47,140,255),.55)}
+}
+
+/* linia de mijloc + nucleul HUB rotativ */
+body.mai-home .split{
+  background:linear-gradient(180deg,transparent,var(--mai-blue),#fff,var(--mai-gold),transparent)!important;
+  box-shadow:0 0 22px rgba(120,170,255,.6);
+}
+body.mai-home .hubCore{
+  background:radial-gradient(circle,#0b1a38,#050c1c)!important;
+  box-shadow:0 0 0 1px rgba(120,170,255,.4),0 0 50px rgba(47,140,255,.5),inset 0 0 28px rgba(47,140,255,.3)!important;
+  animation:maiHub 4s ease-in-out infinite;
+}
+body.mai-home .hubCore:before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--mai-red);border-bottom-color:var(--mai-blue);
+  animation:maiSpin 2.2s linear infinite;
+}
+body.mai-home .hubCore:after{
+  content:"";position:absolute;inset:-20px;border-radius:50%;
+  border:1px dashed rgba(242,183,29,.5);animation:maiSpin 12s linear infinite reverse;
+}
+@keyframes maiSpin{to{transform:rotate(360deg)}}
+@keyframes maiHub{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+
+/* bandă „POLIȚIE · DIICOT” injectată de JS */
+.mai-tape{
+  position:relative;z-index:11;margin-bottom:84px;overflow:hidden;height:38px;display:flex;align-items:center;
+  background:
+    repeating-linear-gradient(-45deg,rgba(242,183,29,.9) 0 16px,rgba(8,10,16,.96) 16px 32px);
+  border-top:1px solid rgba(242,183,29,.7);border-bottom:1px solid rgba(242,183,29,.7);
+  box-shadow:0 0 40px rgba(242,183,29,.2),0 10px 40px rgba(0,0,0,.5);
+}
+.mai-tape-in{
+  position:absolute;inset:6px 0;background:rgba(3,8,18,.96);display:flex;align-items:center;overflow:hidden;
+}
+.mai-tape-track{
+  display:flex;white-space:nowrap;gap:34px;animation:maiMarquee 38s linear infinite;
+  font-family:Oswald,Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.34em;color:#cfe2ff;text-transform:uppercase;
+}
+.mai-tape-track b{color:var(--mai-gold);font-weight:600}
+.mai-tape-track i{color:var(--mai-red);font-style:normal;text-shadow:0 0 10px var(--mai-red)}
+@keyframes maiMarquee{to{transform:translateX(-50%)}}
+
+/* module (carduri cu imagine) */
+body.mai-home .module{
+  border:1px solid rgba(100,170,255,.18)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style:flat;
+}
+body.mai-home .moduleBg{transition:transform .9s cubic-bezier(.16,.8,.2,1)!important}
+body.mai-home .module:hover .moduleBg{transform:scale(1.12)!important}
+body.mai-home .moduleIcon{box-shadow:0 0 26px rgba(47,140,255,.5);animation:maiIcon 3.4s ease-in-out infinite}
+body.mai-home .module.red .moduleIcon{box-shadow:0 0 26px rgba(255,45,85,.55)}
+body.mai-home .module.purple .moduleIcon{box-shadow:0 0 26px rgba(169,108,255,.5)}
+@keyframes maiIcon{0%,100%{transform:translateZ(0) translateY(0)}50%{transform:translateY(-4px)}}
+body.mai-home .moduleShell{
+  box-shadow:0 0 0 1px rgba(100,170,255,.14),0 40px 100px rgba(0,0,0,.6),0 0 90px rgba(47,140,255,.1)!important;
+}
+
+/* anunțuri, membri, cod penal, regulament, responsabilități, aplicații */
+body.mai-home :is(.notice,.member,.penalArticle,.regCard,.respCard,.appsReviewCard,.sideCard,.deptCard,.stat){
+  border:1px solid rgba(100,170,255,.14)!important;
+  background:linear-gradient(145deg,rgba(12,26,48,.78),rgba(4,10,22,.82))!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(160,205,255,.07)!important;
+}
+body.mai-home .notice:before{background:rgba(47,140,255,.14)!important;filter:blur(14px);animation:maiOrbFloat 7s ease-in-out infinite}
+@keyframes maiOrbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,10px)}}
+body.mai-home .member.pol{box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 24px rgba(47,140,255,.1),inset 0 1px 0 rgba(160,205,255,.07)!important}
+body.mai-home :is(.membersHero,.penalHero,.respHero,.regHero,.appsHero){
+  position:relative;
+  background:
+    radial-gradient(600px 220px at 50% 0,rgba(47,140,255,.22),transparent 70%),
+    linear-gradient(180deg,rgba(8,18,38,.75),rgba(4,9,20,.6));
+  border:1px solid rgba(100,170,255,.16);border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(160,205,255,.08);
+}
+body.mai-home :is(.membersHero,.penalHero,.respHero,.regHero,.appsHero) h1{
+  background:linear-gradient(90deg,#fff,#9ccaff,#fff);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 6s linear infinite;
+}
+body.mai-home :is(.membersHero h1 span,.penalHero h1 span){-webkit-text-fill-color:transparent}
+body.mai-home .regSeal{box-shadow:0 0 36px rgba(47,140,255,.55);animation:maiLogoGlow 3.2s ease-in-out infinite}
+body.mai-home .tab.active,body.mai-home .respTab.active,body.mai-home .appsTab.active{box-shadow:0 0 26px rgba(47,140,255,.35)}
+body.mai-home :is(.tab,.respTab,.appsTab,.penalCat,.regNavBtn):hover{transform:translateY(-2px);border-color:rgba(86,190,255,.5)!important}
+body.mai-home :is(.penalSide,.regNav,.penalMain,.regMain,.appsPanel){
+  border:1px solid rgba(100,170,255,.14)!important;
+  background:linear-gradient(160deg,rgba(10,22,42,.78),rgba(4,9,20,.82))!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(160,205,255,.06)!important;
+}
+body.mai-home :is(.penalCat,.regNavBtn).active{box-shadow:inset 3px 0 var(--mai-blue),0 0 26px rgba(47,140,255,.2)!important}
+body.mai-home .spinner{border-color:rgba(47,140,255,.25)!important;border-top-color:var(--mai-red)!important;border-right-color:var(--mai-blue)!important;box-shadow:0 0 22px rgba(47,140,255,.4)}
+
+/* ---------------------------------------------------------------------
+   5. DASHBOARD — CENTRU DE COMANDĂ
+   --------------------------------------------------------------------- */
+body.mai-dash:not(.v8-light-mode) :is(.command-app,.command-main,.dashboard-content){background:transparent!important}
+body.mai-dash:not(.v8-light-mode) .command-main{background-image:none!important}
+
+/* sidebar: sticlă + lumină de margine */
+body.mai-dash:not(.v8-light-mode) .command-sidebar{
+  background:linear-gradient(180deg,rgba(5,14,30,.84),rgba(3,8,18,.9))!important;
+  border:1px solid rgba(86,160,255,.2)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(47,140,255,.1),inset 0 1px 0 rgba(160,205,255,.1)!important;
+  backdrop-filter:blur(16px) saturate(130%);
+}
+body.mai-dash .police-real-logo{filter:drop-shadow(0 0 14px rgba(47,140,255,.8));animation:maiFloat 6s ease-in-out infinite}
+body.mai-dash .police-mark{animation:maiLogoGlow 3.2s ease-in-out infinite}
+body.mai-dash .sidebar-brand strong{
+  background:linear-gradient(90deg,#fff,#9ccaff,#fff);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 6s linear infinite;
+}
+body.mai-dash .sidebar-link{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s!important}
+body.mai-dash .sidebar-link:not(.active):hover{
+  transform:translateX(5px) translateZ(0);
+  box-shadow:0 0 0 1px rgba(86,190,255,.25),0 10px 30px rgba(0,0,0,.35),0 0 26px rgba(47,140,255,.2)!important;
+}
+body.mai-dash:not(.v8-light-mode) .sidebar-link.active{
+  background:linear-gradient(90deg,rgba(47,140,255,.28),rgba(47,140,255,.04))!important;
+  border-color:rgba(86,190,255,.45)!important;
+  box-shadow:inset 3px 0 var(--mai-cyan),0 0 34px rgba(47,140,255,.3),0 10px 30px rgba(0,0,0,.35)!important;
+  animation:maiNavSiren 2.6s ease-in-out infinite;
+}
+@keyframes maiNavSiren{
+  0%,100%{box-shadow:inset 3px 0 var(--mai-cyan),0 0 34px rgba(47,140,255,.35),0 10px 30px rgba(0,0,0,.35)}
+  50%{box-shadow:inset 3px 0 var(--mai-red),0 0 34px rgba(255,45,85,.28),0 10px 30px rgba(0,0,0,.35)}
+}
+body.mai-dash .nav-real-icon svg{filter:drop-shadow(0 0 6px rgba(56,214,255,.55))}
+body.mai-dash .sidebar-security .security-icon{animation:maiPulse 2s ease-in-out infinite;color:#36df8b}
+
+/* bara de sus */
+body.mai-dash:not(.v8-light-mode) .command-topbar{
+  background:linear-gradient(180deg,rgba(3,9,20,.82),rgba(3,9,20,.55))!important;
+  backdrop-filter:blur(18px) saturate(140%)!important;
+  border-bottom:1px solid rgba(86,160,255,.18)!important;
+  box-shadow:0 14px 40px rgba(0,0,0,.4)!important;
+}
+
+/* titluri */
+body.mai-dash:not(.v8-light-mode) :is(.nexus-command-heading h1,.section-title h1,.section-title h2,.command-hero h1){
+  background:linear-gradient(90deg,#fff 0%,#bfdcff 40%,#fff 60%,#9ccaff 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:maiShift 7s linear infinite;
+  filter:drop-shadow(0 6px 24px rgba(47,140,255,.35));
+}
+body.mai-dash .section-title:after{
+  background:linear-gradient(90deg,var(--mai-red),var(--mai-blue),var(--mai-cyan),transparent)!important;
+  box-shadow:0 0 18px rgba(47,140,255,.7);
+}
+
+/* panouri și carduri */
+body.mai-dash:not(.v8-light-mode) :is(.dashboard-panel,.nexus-map-panel,.nexus-profile-panel,.nexus-quick-panel,.nexus-system-panel,.v4-panel,.v5-panel-head){
+  background:linear-gradient(145deg,rgba(10,23,44,.74),rgba(4,11,24,.82))!important;
+  border:1px solid rgba(100,170,255,.16)!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(160,205,255,.09)!important;
+}
+body.mai-dash:not(.v8-light-mode) :is(.stat-card,.v5-stat-card,.home-action-card,.personnel-card,.report-card,.event-card,.profile-card,.admin-home-card,.leave-balance-card,.nexus-metric,.guide-step,.report-type-option){
+  background:linear-gradient(150deg,rgba(11,26,48,.78),rgba(4,11,24,.86))!important;
+  border:1px solid rgba(100,170,255,.16)!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.4),inset 0 1px 0 rgba(160,205,255,.08)!important;
+}
+body.mai-dash:not(.v8-light-mode) :is(.dashboard-panel,.stat-card,.v5-stat-card,.home-action-card,.personnel-card,.report-card,.event-card,.admin-home-card,.nexus-metric):hover{
+  border-color:rgba(86,190,255,.42)!important;
+}
+body.mai-dash .stat-card b,body.mai-dash .v5-stat-card b,body.mai-dash .nexus-metric b{text-shadow:0 0 22px rgba(56,214,255,.55)}
+body.mai-dash .home-action-icon,body.mai-dash .nexus-metric-icon{box-shadow:0 0 26px rgba(47,140,255,.4);animation:maiIcon 3.6s ease-in-out infinite}
+body.mai-dash .hero-clock,body.mai-dash .nexus-clock{
+  box-shadow:0 0 0 1px rgba(86,190,255,.22),0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(47,140,255,.18)!important;
+}
+
+/* harta tactică: radar rotativ + puncte pulsante */
+body.mai-dash .nexus-map-stage{position:relative;overflow:hidden}
+.mai-radar{
+  position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1/1;pointer-events:none;z-index:1;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 76%,rgba(56,214,255,.04) 84%,rgba(56,214,255,.34) 100%);
+  transform:translate(-50%,-50%);animation:maiRadar 5.5s linear infinite;mix-blend-mode:screen;
+}
+@keyframes maiRadar{to{transform:translate(-50%,-50%) rotate(360deg)}}
+body.mai-dash .nexus-map-node{animation:maiPulse 2.4s ease-in-out infinite}
+body.mai-dash .nexus-map-center{box-shadow:0 0 60px rgba(47,140,255,.6),inset 0 0 26px rgba(47,140,255,.25)!important;animation:maiHubD 3.6s ease-in-out infinite}
+@keyframes maiHubD{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+
+/* tabele */
+body.mai-dash .command-table thead th{
+  background:linear-gradient(180deg,rgba(47,140,255,.14),rgba(47,140,255,.04))!important;
+  color:#8fc2ff!important;border-bottom:1px solid rgba(86,190,255,.3)!important;
+}
+body.mai-dash .command-table tbody tr{transition:background .25s,transform .25s}
+body.mai-dash .command-table tbody tr:hover{background:linear-gradient(90deg,rgba(47,140,255,.16),rgba(47,140,255,.02))!important}
+body.mai-dash .command-table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--mai-cyan)}
+
+/* ferestre modale: intrare 3D */
+body.mai3d .modal.open :is(.modal-card,.modal-box,.modal-content,.modal-dialog){
+  animation:maiModal .5s cubic-bezier(.2,.9,.2,1) both;
+  box-shadow:0 50px 120px rgba(0,0,0,.7),0 0 0 1px rgba(86,190,255,.22),0 0 70px rgba(47,140,255,.2)!important;
+}
+@keyframes maiModal{
+  from{opacity:0;transform:perspective(1100px) rotateX(16deg) translateY(40px) scale(.94)}
+  to{opacity:1;transform:none}
+}
+
+/* tranziție între secțiuni */
+body.mai-dash .dashboard-section.active{animation:maiSection .55s cubic-bezier(.2,.85,.2,1)!important}
+@keyframes maiSection{
+  from{opacity:0;transform:perspective(1200px) translateY(26px) rotateX(-5deg)}
+  to{opacity:1;transform:none}
+}
+body.mai-dash .dashboard-section.active>*{animation:none!important}
+
+/* ---------------------------------------------------------------------
+   6. ACCESIBILITATE + MOBIL
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .mai-scanline,.mai-radar,.mai-tape-track,.mai-sirenbar:before,.mai-sirenbar:after{animation:none!important}
+  body.mai3d *,body.mai3d *:before,body.mai3d *:after{animation-duration:.001s!important;animation-iteration-count:1!important}
+}
+@media (max-width:900px){
+  #maiSpot,#maiGlare,.mai-scanline{display:none}
+  body.mai-home .heroInner{transform:none!important}
+  .mai-tape{height:30px;margin-bottom:70px}
+  .mai-tape-track{font-size:10px}
+}
