@@ -1988,6 +1988,31 @@ window.hubPoliceRankFromPayload = function(payload){
       access.diicot=!!(payload.diicot||payload.isDiicot||payload.departments?.diicot?.active||payload.access?.diicot);
       access.policeRank=payload.policeRank||payload.departments?.police?.rank||window.hubPoliceRankFromPayload?.(payload)||'';
       access.diicotRank=payload.diicotRank||payload.departments?.diicot?.rank||'';
+
+      // Detectare directă a rolurilor DIICOT din rolurile Discord returnate de /api/me.
+      // /api/me expune rolurile în payload.user.roles, nu printr-un flag separat.
+      const discordRoles = Array.isArray(payload.roles) ? payload.roles :
+                           Array.isArray(me.roles) ? me.roles : [];
+      const diicotRoleMap = [
+        {id:'1528758226416435211',name:'SUB INSPECTOR DIICOT',level:1},
+        {id:'1528758226416435213',name:'INSPECTOR DIICOT',level:2},
+        {id:'1528758226416435214',name:'INSPECTOR PRINCIPAL DIICOT',level:3},
+        {id:'1528758226416435215',name:'SUB COMISAR DIICOT',level:4},
+        {id:'1528758226416435216',name:'COMISAR DIICOT',level:5},
+        {id:'1528758226416435217',name:'COMISAR ȘEF DIICOT',level:6},
+        {id:'1528758226416435219',name:'COORDONATOR DIICOT',level:7},
+        {id:'1528758226420633744',name:'PROCUROR DIICOT',level:8},
+        {id:'1528758226420633745',name:'PROCUROR ȘEF ADJUNCT DIICOT',level:9},
+        {id:'1528758226420633746',name:'PROCUROR ȘEF DIICOT',level:10}
+      ];
+      const roleSet = new Set(discordRoles.map(String));
+      const matchedDiicotRole = diicotRoleMap
+        .filter(role => roleSet.has(role.id))
+        .sort((a,b) => b.level-a.level)[0];
+      if(matchedDiicotRole){
+        access.diicot = true;
+        access.diicotRank = matchedDiicotRole.name;
+      }
       if(access.policeRank) access.police=true;
 
       // Fallback separat pentru fiecare structură dacă /api/me provine temporar dintr-un deploy mai vechi.
