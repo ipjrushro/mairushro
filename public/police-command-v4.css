@@ -351,3 +351,95 @@ body.v8-light-mode #new-report .report-field-card label,body.v8-light-mode #test
 /* Respectă ascunderea dinamică aplicată de JavaScript pentru roluri,
    permisiuni și elemente care trebuie să rămână temporar invizibile. */
 body [style*="display: none"],body [style*="display:none"]{display:none!important}
+
+
+/* POLIȚIA ROMÂNĂ — V5 NAVIGATION & VISUAL REFINEMENT */
+:root{--pr-sidebar-width:270px;--pr-accent:#4b9ddd;--pr-accent-soft:rgba(75,157,221,.13)}
+
+/* Desktop/laptop: force the complete category names to remain visible. */
+@media (min-width:681px){
+ .command-app{display:grid!important;grid-template-columns:270px minmax(0,1fr)!important;gap:0!important}
+ .command-sidebar{position:fixed!important;inset:12px auto 12px 12px!important;width:246px!important;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:14px 12px 13px!important;margin:0!important;border:1px solid rgba(126,172,211,.18)!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(7,22,37,.985),rgba(4,14,25,.985))!important;box-shadow:0 20px 58px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important}
+ .command-main{grid-column:2!important;grid-row:1!important;min-width:0!important;padding:0 22px 36px 0!important;margin:0!important;width:auto!important}
+ .sidebar-brand>strong,.sidebar-brand .command-name,.sidebar-group-title,.nav-real-label,.sidebar-security,.sidebar-bottom .sidebar-group-title{display:block!important;visibility:visible!important;opacity:1!important}
+ .sidebar-brand{grid-template-columns:46px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:11px!important;min-height:84px!important;padding:13px 10px!important;margin:0 0 16px!important;border-radius:15px!important}
+ .police-mark{width:44px!important;height:44px!important;grid-row:1/3!important;border-radius:12px!important}
+ .sidebar-brand>strong{font-size:11px!important;letter-spacing:1.05px!important;line-height:1.2!important;margin:0!important;align-self:end!important}
+ .sidebar-brand .command-name{font-size:8px!important;letter-spacing:1.1px!important;align-self:start!important}
+ .sidebar-brand .department-name,.sidebar-brand .v5-brand-quote{display:none!important}
+ .sidebar-group-title{padding:7px 9px 8px!important;margin:0!important;color:#89a7c0!important;font-size:9px!important;letter-spacing:1.55px!important}
+ .sidebar-nav{display:flex!important;flex-direction:column!important;gap:5px!important}
+ .sidebar-nav-kicker{display:block!important;padding:11px 9px 3px!important;margin-top:3px!important;color:#63829d!important;font-size:8px!important;font-weight:950!important;letter-spacing:1.45px!important;line-height:1.2!important}
+ .sidebar-link{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:11px!important;min-height:49px!important;width:100%!important;padding:6px 9px!important;border-radius:11px!important;color:#b6c8d8!important;background:transparent!important}
+ .sidebar-link .nav-real-icon{flex:0 0 32px!important;width:32px!important;height:32px!important;margin:0!important;border-radius:10px!important;background:rgba(112,164,203,.075)!important;border:1px solid rgba(130,178,215,.12)!important;color:#8eb8d8!important}
+ .sidebar-link .nav-real-icon svg{width:16px!important;height:16px!important}
+ .sidebar-link .nav-real-label{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;gap:2px!important;white-space:normal!important;text-transform:none!important;color:#e2edf6!important;font-size:11px!important;font-weight:800!important;letter-spacing:.05px!important;line-height:1.2!important}
+ .sidebar-link .nav-real-label::after{content:attr(data-nav-hint)!important;display:block!important;overflow:hidden!important;color:#7691a8!important;font-size:8px!important;font-weight:550!important;letter-spacing:.05px!important;line-height:1.25!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+ .sidebar-link:hover{transform:translateX(2px)!important;background:rgba(65,140,196,.11)!important;border-color:rgba(95,168,218,.18)!important}
+ .sidebar-link.active{background:linear-gradient(100deg,rgba(42,128,190,.24),rgba(42,128,190,.07))!important;border-color:rgba(99,177,229,.30)!important;box-shadow:inset 3px 0 #62b9ed!important}
+ .sidebar-link.active .nav-real-label{color:#fff!important}
+ .sidebar-link.active .nav-real-label::after{color:#a7cbe4!important}
+ .sidebar-link.active .nav-real-icon{background:rgba(60,151,211,.16)!important;border-color:rgba(105,190,239,.28)!important;color:#8bd1ff!important}
+ .sidebar-admin-separator{margin:12px 8px 7px!important}
+ .sidebar-admin-separator+.sidebar-group-title{padding-top:7px!important;color:#c5b080!important}
+ .sidebar-bottom{padding:13px 5px 5px!important;margin-top:auto!important}
+ .sidebar-security{margin:8px 3px 0!important}
+}
+
+/* Compact laptop widths: retain labels; reduce the content area, not the menu. */
+@media (min-width:681px) and (max-width:980px){
+ .command-app{grid-template-columns:238px minmax(0,1fr)!important}
+ .command-sidebar{width:216px!important;padding:11px 9px!important}
+ .command-main{padding-right:12px!important}
+ .sidebar-link{min-height:46px!important;gap:8px!important;padding:5px 7px!important}
+ .sidebar-link .nav-real-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+ .sidebar-link .nav-real-label{font-size:10px!important}
+ .sidebar-link .nav-real-label::after{font-size:7px!important}
+ .police-home-grid{grid-template-columns:1fr!important}
+ .police-feature-photo{min-height:260px!important}
+}
+
+/* Phone: keep labels, in a clean two-column menu. */
+@media (max-width:680px){
+ .command-app{display:block!important;grid-template-columns:1fr!important}
+ .command-sidebar{display:flex!important;position:relative!important;inset:auto!important;width:auto!important;height:auto!important;max-height:none!important;margin:8px!important;padding:10px!important;border:1px solid rgba(126,172,211,.18)!important;border-radius:17px!important}
+ .sidebar-brand{min-height:72px!important;margin:0 0 9px!important}
+ .sidebar-group-title{display:block!important;padding:7px!important}
+ .sidebar-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .sidebar-nav-kicker{grid-column:1/-1!important;padding:8px 6px 2px!important;color:#7191ad!important;font-size:8px!important;font-weight:950!important;letter-spacing:1.2px!important}
+ .sidebar-link{display:flex!important;min-height:45px!important;justify-content:flex-start!important;padding:5px 6px!important;gap:7px!important}
+ .sidebar-link .nav-real-icon{flex:0 0 27px!important;width:27px!important;height:27px!important}
+ .sidebar-link .nav-real-label{display:flex!important;flex-direction:column!important;font-size:9px!important;white-space:normal!important}
+ .sidebar-link .nav-real-label::after{content:attr(data-nav-hint)!important;display:block!important;font-size:7px!important;color:#829bb0!important;white-space:normal!important}
+ .sidebar-admin-separator{grid-column:1/-1!important}
+ .sidebar-bottom{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;margin-top:8px!important;padding-top:8px!important}
+ .sidebar-bottom .sidebar-group-title,.sidebar-security{grid-column:1/-1!important}
+ .command-main{display:block!important;width:auto!important;margin:0!important;padding:0 8px 20px!important}
+ .command-topbar{position:relative!important;top:auto!important;margin:8px 0 10px!important;padding:0 7px!important}
+ .dashboard-content{padding:8px!important}
+ .police-home-grid{grid-template-columns:1fr!important}
+ .police-feature-photo{min-height:230px!important}
+}
+
+/* Replace the FiveM garage screenshot in the welcome card with a real, dedicated image. */
+.police-feature-card{overflow:hidden!important;border:1px solid rgba(129,177,215,.20)!important;border-radius:18px!important;background:linear-gradient(145deg,#10263a,#091827)!important;box-shadow:0 20px 48px rgba(0,0,0,.23)!important}
+.police-feature-photo{position:relative!important;display:flex!important;align-items:flex-end!important;min-height:390px!important;padding:28px!important;overflow:hidden!important;background-image:linear-gradient(90deg,rgba(4,15,27,.88) 0%,rgba(4,15,27,.30) 62%,rgba(4,15,27,.08) 100%),linear-gradient(0deg,rgba(3,12,22,.86) 0%,rgba(3,12,22,.08) 62%),url('/uploads/police-command-operations.webp')!important;background-position:center,center,center 52%!important;background-size:cover!important}
+.police-feature-caption{max-width:560px!important;padding:0!important}
+.police-feature-caption small{display:inline-flex!important;margin-bottom:10px!important;padding:6px 9px!important;border:1px solid rgba(146,202,240,.3)!important;border-radius:30px!important;background:rgba(5,20,34,.55)!important;color:#b9e2ff!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.5px!important}
+.police-feature-caption h2{margin:0 0 9px!important;color:#fff!important;font-size:clamp(24px,2.4vw,36px)!important;line-height:1.1!important;letter-spacing:-.7px!important}
+.police-feature-caption p{max-width:470px!important;margin:0!important;color:#d0dfeb!important;font-size:12px!important;line-height:1.65!important}
+.police-feature-foot{background:rgba(8,24,39,.94)!important;border-top:1px solid rgba(129,177,215,.15)!important}
+
+/* More consistent section headers and common surfaces across all modules. */
+.dashboard-section:not(.police-overview){max-width:1600px!important;margin:0 auto!important}
+.dashboard-section:not(.police-overview) .section-title,
+.dashboard-section:not(.police-overview) .section-header,
+.dashboard-section:not(.police-overview) .home-launcher-head{border-bottom:1px solid rgba(133,177,211,.16)!important}
+.dashboard-section:not(.police-overview) .dashboard-panel,
+.dashboard-section:not(.police-overview) .content-card,
+.dashboard-section:not(.police-overview) .panel{border:1px solid rgba(130,174,208,.16)!important;border-radius:15px!important;box-shadow:0 14px 34px rgba(0,0,0,.16)!important}
+.dashboard-section:not(.police-overview) h1,
+.dashboard-section:not(.police-overview) h2{letter-spacing:-.35px!important}
+.dashboard-section:not(.police-overview) input,
+.dashboard-section:not(.police-overview) select,
+.dashboard-section:not(.police-overview) textarea{border-radius:10px!important}
