@@ -272,16 +272,15 @@ const DIICOT_ROLES = [
 // ======================================================
 
 const REPORT_ORGANIZER_DEPARTMENTS = {
-    DIICOT: [
-        { id: "1528758226416435211", name: "SUB INSPECTOR DIICOT", weight: 1 },
+        DIICOT: [
+        { id: "1584606007970242651", name: "SUB INSPECTOR DIICOT", weight: 1 },
         { id: "1528758226416435213", name: "INSPECTOR DIICOT", weight: 2 },
         { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", weight: 3 },
-        { id: "1528758226416435215", name: "SUB COMISAR DIICOT", weight: 4 },
+        { id: "1584606731017789573", name: "SUB COMISAR DIICOT", weight: 4 },
         { id: "1528758226416435216", name: "COMISAR DIICOT", weight: 5 },
         { id: "1528758226416435217", name: "COMISAR ȘEF DIICOT", weight: 6 },
         { id: "1528758226416435219", name: "COORDONATOR DIICOT", weight: 7 },
         { id: "1528758226420633744", name: "PROCUROR DIICOT", weight: 8 },
-        { id: "1561429569314230363", name: "PROCUROR ADJUNCT DIICOT", weight: 8.5 },
         { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", weight: 9 },
         { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", weight: 10 }
     ],
@@ -9432,16 +9431,15 @@ const HUB_DIICOT_ROLES = [
     { id: "1528758226420633746", name: "PROCUROR ȘEF", level: 13 },
     { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT", level: 12 },
     { id: "1528758226420633744", name: "PROCUROR", level: 11 },
-    { id: "1561429569314230363", name: "PROCUROR ADJUNCT DIICOT", level: 11.5 },
     { id: "1528758226416435219", name: "COORDONATOR", level: 10 },
     { id: "1528758226416435217", name: "COMISAR ȘEF", level: 9 },
     { id: "1528758226416435216", name: "COMISAR", level: 8 },
-    { id: "1528758226416435215", name: "SUB COMISAR", level: 7 },
+    { id: "1584606731017789573", name: "SUB COMISAR", level: 7 },
     { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL", level: 6 },
     { id: "1528758226416435213", name: "INSPECTOR", level: 5 },
-    { id: "1528758226416435211", name: "SUB INSPECTOR", level: 4 },
+    { id: "1584606007970242651", name: "SUB INSPECTOR", level: 4 },
     { id: "1528758226416435210", name: "AGENT PRINCIPAL", level: 3 },
-    { id: "1528758226407919645", name: "AGENT OPERATIV", level: 2 },
+    { id: "1584605756148162642", name: "AGENT OPERATIV", level: 2 },
     { id: "1528758226407919644", name: "AGENT STAGIAR", level: 1 }
 ];
 
