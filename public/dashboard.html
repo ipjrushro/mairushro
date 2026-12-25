@@ -12346,6 +12346,61 @@ document.addEventListener("click",function(event){
 
 <link rel="preload" href="/mai-theme.css?v=3d1" as="style">
 <meta name="theme-color" content="#020611">
+
+<style id="politia-command-redesign-v2">
+/* POLITIA ROMANA — complete visual system refresh */
+:root{--pr-bg:#071321;--pr-surface:#0d2032;--pr-surface2:#102941;--pr-line:rgba(135,180,218,.17);--pr-blue:#258bd4;--pr-cyan:#75caff;--pr-text:#edf5fc;--pr-muted:#8da6bd;--pr-gold:#e7bd63}
+html,body{background:#071321!important;color:var(--pr-text)!important}
+body{background:radial-gradient(ellipse at 75% 0%,rgba(27,113,177,.18),transparent 36%),linear-gradient(145deg,#050e18,#091a2b 55%,#071321)!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(138,190,228,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(138,190,228,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 90%)}
+.command-app{display:block!important;min-height:100vh!important}
+.command-sidebar{position:fixed!important;inset:12px auto 12px 12px!important;width:248px!important;max-height:calc(100vh - 24px)!important;padding:14px 12px!important;border:1px solid var(--pr-line)!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(8,24,39,.98),rgba(5,15,26,.99))!important;box-shadow:0 24px 70px rgba(0,0,0,.42)!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:900!important}
+.command-sidebar .sidebar-brand{min-height:188px!important;margin:0 0 15px!important;padding:14px!important;border:1px solid rgba(107,177,226,.2)!important;border-radius:15px!important;background:linear-gradient(180deg,rgba(4,14,24,.08),rgba(4,14,24,.9)),url('/uploads/politia-cover.jpg') center/cover!important;overflow:hidden!important}
+.command-sidebar .sidebar-brand strong{font-size:16px!important;letter-spacing:1.6px!important;color:#fff!important}
+.command-sidebar .sidebar-brand .command-name{color:#8ed0ff!important;letter-spacing:2px!important}
+.command-sidebar .sidebar-group-title{padding:14px 9px 7px!important;color:#6486a3!important;font-size:8px!important;letter-spacing:1.8px!important;font-weight:900!important}
+.command-sidebar .sidebar-link{display:flex!important;align-items:center!important;gap:11px!important;width:100%!important;min-height:43px!important;padding:0 10px!important;margin:3px 0!important;border:1px solid transparent!important;border-radius:11px!important;color:#afc2d4!important;background:transparent!important;font-size:10px!important;font-weight:800!important;white-space:normal!important;opacity:1!important;transition:.2s ease!important}
+.command-sidebar .sidebar-link .nav-label,.command-sidebar .sidebar-link span:not(.nav-real-icon){opacity:1!important;visibility:visible!important}
+.command-sidebar .sidebar-link:hover{background:rgba(46,139,203,.13)!important;border-color:rgba(104,184,239,.18)!important;transform:translateX(2px)!important;color:#fff!important}
+.command-sidebar .sidebar-link.active{background:linear-gradient(90deg,rgba(35,137,211,.25),rgba(35,137,211,.06))!important;border-color:rgba(91,177,234,.26)!important;box-shadow:inset 3px 0 #48a9ed!important;color:#fff!important}
+.command-sidebar .nav-real-icon{flex:0 0 30px!important;width:30px!important;height:30px!important;display:grid!important;place-items:center!important;border:1px solid rgba(117,178,221,.14)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important;color:#82caff!important}
+.command-main{margin:0 0 0 272px!important;width:calc(100% - 272px)!important;min-width:0!important;padding:0 26px 48px!important;box-sizing:border-box!important;background:transparent!important}
+.command-topbar{height:70px!important;min-height:70px!important;margin:0 0 18px!important;padding:0 2px!important;border-bottom:1px solid var(--pr-line)!important;background:rgba(5,16,27,.76)!important;backdrop-filter:blur(20px)!important}
+.dashboard-content{max-width:1760px!important;margin:0 auto!important;padding:0 0 36px!important}
+.dashboard-section{width:100%!important;min-width:0!important;animation:pr-in .28s ease both!important}
+@keyframes pr-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* Operational home */
+.nexus-command-heading{min-height:205px!important;padding:28px 30px!important;margin:0 0 16px!important;border:1px solid rgba(113,181,228,.24)!important;border-radius:20px!important;background:linear-gradient(90deg,rgba(4,15,27,.96),rgba(5,20,34,.76)),url('/uploads/politia-secondary.jpg') center 43%/cover!important;box-shadow:0 20px 55px rgba(0,0,0,.25)!important}
+.nexus-eyebrow{color:#84caff!important}.nexus-command-heading h1{font-size:clamp(27px,3vw,40px)!important;letter-spacing:-1px!important}.nexus-clock{background:rgba(4,17,29,.72)!important;border-color:rgba(117,185,232,.23)!important;backdrop-filter:blur(12px)!important}
+.nexus-ops-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)!important;gap:15px!important}
+.nexus-map-stage{height:275px!important;background:linear-gradient(90deg,rgba(4,18,31,.45),rgba(5,20,34,.25)),url('/uploads/politie-rush-romania.webp') center 44%/cover!important}
+.nexus-map-grid,.nexus-map-rings{opacity:.42!important}.nexus-map-center{background:rgba(13,73,112,.88)!important;backdrop-filter:blur(8px)!important}
+.nexus-map-panel,.nexus-profile-panel,.nexus-quick-panel,.nexus-system-panel,.nexus-metric,.nexus-feed-panel,.nexus-events-panel,.nexus-live-logs{border:1px solid var(--pr-line)!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(14,35,55,.96),rgba(7,20,34,.97))!important;box-shadow:0 14px 38px rgba(0,0,0,.2)!important}
+.nexus-panel-top{padding:15px 17px!important;border-bottom:1px solid rgba(135,180,218,.12)!important}.nexus-panel-index{color:var(--pr-cyan)!important}.nexus-panel-top b{color:#eaf5ff!important}.nexus-quick-actions button{background:rgba(6,20,34,.72)!important;border-color:rgba(132,179,216,.16)!important;border-radius:11px!important}.nexus-quick-actions button:hover{border-color:rgba(103,190,245,.45)!important;background:rgba(25,75,111,.42)!important}
+.nexus-metric{min-height:100px!important;padding:15px!important}.nexus-metric strong{color:#fff!important}.nexus-metric small{color:#9bb2c7!important}.nexus-metric-icon{color:#80ceff!important;background:rgba(37,139,212,.12)!important}
+/* Every category: consistent page headers, panels, tables and controls */
+.dashboard-section:not(#overview){padding:0 0 25px!important}
+.dashboard-section:not(#overview) .home-launcher,.dashboard-section:not(#overview) .dashboard-panel,.dashboard-section:not(#overview) .report-premium-shell,.dashboard-section:not(#overview) .test-manager-shell,.dashboard-section:not(#overview) .profile-shell,.dashboard-section:not(#overview) .personnel-shell,.dashboard-section:not(#overview) .leave-shell,.dashboard-section:not(#overview) .blacklist-shell,.dashboard-section:not(#overview) .leadership-shell,.dashboard-section:not(#overview) .admin-shell,.dashboard-section:not(#overview) .panel,.dashboard-section:not(#overview) .card,.dashboard-section:not(#overview) .form-card,.dashboard-section:not(#overview) .table-card{background:linear-gradient(145deg,rgba(14,34,53,.96),rgba(7,19,32,.97))!important;border:1px solid var(--pr-line)!important;border-radius:17px!important;box-shadow:0 16px 40px rgba(0,0,0,.19)!important}
+.dashboard-section:not(#overview) .home-launcher{padding:22px!important}
+.dashboard-section:not(#overview) .home-launcher-head,.dashboard-section:not(#overview) .section-title{padding:20px 22px!important;margin:0 0 16px!important;border:1px solid rgba(115,177,221,.2)!important;border-radius:16px!important;background:linear-gradient(105deg,rgba(17,52,79,.94),rgba(8,24,40,.96))!important}
+.dashboard-section:not(#overview) .home-launcher-kicker,.dashboard-section:not(#overview) .section-title span,.dashboard-section:not(#overview) .eyebrow,.dashboard-section:not(#overview) .kicker{color:#7dc8fa!important;letter-spacing:1.6px!important}
+.dashboard-section:not(#overview) h1,.dashboard-section:not(#overview) h2,.dashboard-section:not(#overview) h3{color:#eff7ff!important;letter-spacing:-.3px!important}
+.dashboard-section:not(#overview) p,.dashboard-section:not(#overview) small{color:#9ab0c4}
+.dashboard-section:not(#overview) input,.dashboard-section:not(#overview) textarea,.dashboard-section:not(#overview) select{background:#071827!important;color:#edf6ff!important;border:1px solid rgba(123,174,214,.22)!important;border-radius:10px!important;min-height:40px}
+.dashboard-section:not(#overview) input:focus,.dashboard-section:not(#overview) textarea:focus,.dashboard-section:not(#overview) select:focus{border-color:#55b4ef!important;box-shadow:0 0 0 3px rgba(48,151,216,.13)!important;outline:none!important}
+.dashboard-section:not(#overview) button.primary-btn,.dashboard-section:not(#overview) button.primary,.dashboard-section:not(#overview) .primary-btn,.dashboard-section:not(#overview) .gold-btn{background:linear-gradient(135deg,#1679ba,#279fe0)!important;color:white!important;border:1px solid rgba(126,207,255,.3)!important;border-radius:10px!important;box-shadow:0 8px 22px rgba(18,115,180,.18)!important}
+.dashboard-section:not(#overview) table{border-collapse:separate!important;border-spacing:0 5px!important;width:100%!important}
+.dashboard-section:not(#overview) thead th{background:#102b42!important;color:#8ecafa!important;border-color:rgba(123,174,214,.13)!important}
+.dashboard-section:not(#overview) tbody tr{background:rgba(5,18,31,.72)!important}
+.dashboard-section:not(#overview) tbody tr:hover{background:rgba(28,85,125,.32)!important}
+.dashboard-section:not(#overview) td,.dashboard-section:not(#overview) th{border-color:rgba(123,174,214,.1)!important;color:#d9e8f5!important}
+.modal,.modal-content,.modal-dialog,.v8-notification-panel,.v8-user-dropdown{background:linear-gradient(145deg,#102b43,#071827)!important;border:1px solid rgba(123,181,224,.22)!important;border-radius:17px!important;color:#edf6ff!important;box-shadow:0 28px 80px rgba(0,0,0,.55)!important}
+/* Responsive layout */
+@media(max-width:1050px){.command-sidebar{width:218px!important}.command-main{margin-left:242px!important;width:calc(100% - 242px)!important;padding:0 16px 35px!important}.nexus-ops-grid{grid-template-columns:1fr!important}.nexus-right-stack{grid-template-columns:1fr 1fr!important}.nexus-system-panel{grid-column:1/-1}.nexus-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.command-sidebar{inset:auto 8px 8px!important;width:auto!important;height:66px!important;max-height:66px!important;min-height:66px!important;padding:5px 8px!important;display:flex!important;flex-direction:row!important;border-radius:16px!important}.command-sidebar .sidebar-brand,.command-sidebar .sidebar-group-title{display:none!important}.command-sidebar .sidebar-nav{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important}.command-sidebar .sidebar-link{flex:0 0 46px!important;width:46px!important;min-height:46px!important;justify-content:center!important;padding:0!important}.command-sidebar .sidebar-link .nav-label,.command-sidebar .sidebar-link span:not(.nav-real-icon){display:none!important}.command-main{margin:0!important;width:100%!important;padding:0 12px 92px!important}.command-topbar{height:60px!important;min-height:60px!important;margin-bottom:12px!important}.dashboard-content{padding:0!important}.nexus-command-heading{min-height:170px!important;padding:20px!important;align-items:flex-start!important;flex-direction:column!important}.nexus-clock{min-width:0!important;width:100%!important}.nexus-ops-grid,.nexus-right-stack{grid-template-columns:1fr!important}.nexus-metrics{grid-template-columns:1fr 1fr!important}.nexus-map-stage{height:220px!important}.dashboard-section:not(#overview) .home-launcher{padding:13px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <div class="command-app">
@@ -32937,6 +32992,5 @@ document.addEventListener('click', function(e){
 </script>
 <link rel="stylesheet" href="/mai-theme.css?v=3d1">
 <script src="/mai-fx.js?v=3d1" defer></script>
-<link rel="stylesheet" href="/police-redesign.css?v=1">
 </body>
 </html>
