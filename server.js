@@ -12959,9 +12959,13 @@ app.patch(
                     ? member.roles.map(String)
                     : [];
 
-            const rank = getHighestDIICOTRole(roles);
+            // Cererile de CallSign aparțin Poliției: verificăm exclusiv
+            // gradele Poliției, nu lista separată de grade DIICOT.
+            const isPoliceMember = DIICOT_ROLES.some(
+                role => roles.includes(String(role.id))
+            );
 
-            if (!rank) {
+            if (!isPoliceMember) {
                 return res.status(400).json({
                     error: "Membrul nu mai face parte din structura Poliției."
                 });
