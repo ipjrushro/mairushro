@@ -1231,9 +1231,27 @@ async function buildPromotionEligibility(
 
 
 
+// Gradele reale DIICOT. DIICOT_ROLES de mai sus rămâne lista Poliției,
+// folosită de modulele existente ale HUB-ului.
+const DIICOT_DEPARTMENT_ROLES = [
+    { id: "1528758226420633746", name: "PROCUROR ȘEF DIICOT", level: 13 },
+    { id: "1528758226420633745", name: "PROCUROR ȘEF ADJUNCT DIICOT", level: 12 },
+    { id: "1528758226420633744", name: "PROCUROR DIICOT", level: 11 },
+    { id: "1528758226416435219", name: "COORDONATOR DIICOT", level: 10 },
+    { id: "1528758226416435217", name: "COMISAR-ȘEF DIICOT", level: 9 },
+    { id: "1528758226416435216", name: "COMISAR DIICOT", level: 8 },
+    { id: "1584606731017789573", name: "SUB COMISAR DIICOT", level: 7 },
+    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL DIICOT", level: 6 },
+    { id: "1528758226416435213", name: "INSPECTOR DIICOT", level: 5 },
+    { id: "1584606007970242651", name: "SUB INSPECTOR DIICOT", level: 4 },
+    { id: "1528758226416435210", name: "AGENT PRINCIPAL DIICOT", level: 3 },
+    { id: "1584605756148162642", name: "AGENT OPERATIV DIICOT", level: 2 },
+    { id: "1528758226407919644", name: "AGENT STAGIAR DIICOT", level: 1 }
+];
+
 const DIICOT_ROLE_BY_ID =
     new Map(
-        DIICOT_ROLES.map(
+        DIICOT_DEPARTMENT_ROLES.map(
             role => [
                 String(role.id),
                 role
@@ -1286,7 +1304,7 @@ function getHighestDIICOTRole(roles = []) {
 
 function getDIICOTRoleByLevel(level) {
     return (
-        DIICOT_ROLES.find(
+        DIICOT_DEPARTMENT_ROLES.find(
             role =>
                 Number(role.level) ===
                 Number(level)
@@ -15465,12 +15483,12 @@ const TRANSFER_POLICE_ROLES = DIICOT_ROLES.map(role => String(role.id));
 
 const TRANSFER_DIICOT_ROLES = [
     { id: "1528758226407919644", name: "AGENT STAGIAR", level: 1 },
-    { id: "1528758226407919645", name: "AGENT OPERATIV", level: 2 },
+    { id: "1584605756148162642", name: "AGENT OPERATIV", level: 2 },
     { id: "1528758226416435210", name: "AGENT PRINCIPAL", level: 3 },
-    { id: "1528758226416435211", name: "SUB-INSPECTOR", level: 4 },
+    { id: "1584606007970242651", name: "SUB INSPECTOR", level: 4 },
     { id: "1528758226416435213", name: "INSPECTOR", level: 5 },
-    { id: "1528758226416435214", name: "INSPECTOR PRINCIPAL", level: 6 },
-    { id: "1528758226416435215", name: "SUB-COMISAR", level: 7 },
+    { id: "1569348460950458368", name: "INSPECTOR PRINCIPAL", level: 6 },
+    { id: "1584606731017789573", name: "SUB COMISAR", level: 7 },
     { id: "1528758226416435216", name: "COMISAR", level: 8 },
     { id: "1528758226416435217", name: "COMISAR ȘEF", level: 9 },
     { id: "1528758226416435219", name: "COORDONATOR", level: 10 },
