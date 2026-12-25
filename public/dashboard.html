@@ -12346,7 +12346,7 @@ document.addEventListener("click",function(event){
 
 <link rel="preload" href="/mai-theme.css?v=3d1" as="style">
 <meta name="theme-color" content="#020611">
-<link rel="stylesheet" href="/police-interface-v3.css?v=3">
+<link rel="stylesheet" href="/police-command-v4.css?v=4">
 </head>
 <body>
 <div class="command-app">
@@ -12520,88 +12520,84 @@ document.addEventListener("click",function(event){
 <!-- =================================================
                  OVERVIEW
             ================================================== -->
-<section class="dashboard-section active nexus-overview" id="overview">
-<div class="nexus-command-heading">
-<div>
-<div class="nexus-eyebrow"><span class="nexus-live-dot"></span> NEXUS / OPERAȚIUNI ÎN DIRECT</div>
-<h1 id="welcome-name">Centru operațional</h1>
-<div class="nexus-rank-line"><span class="hero-rank" id="welcome-rank">-</span><span class="nexus-heading-divider">/</span><span>POLIȚIA ROMÂNĂ</span></div>
-</div>
-<div class="nexus-clock">
-<span id="system-date">-</span>
-<strong id="system-clock">--:--:--</strong>
-<small><i></i> SISTEM SINCRONIZAT</small>
-</div>
-</div>
-<div class="nexus-ops-grid">
-<article class="nexus-map-panel">
-<div class="nexus-panel-top">
-<div><span class="nexus-panel-index">01</span><div><b>TEATRU OPERAȚIONAL</b><small>VIZUALIZARE TACTICĂ · LIVE</small></div></div>
-<span class="nexus-live-label"><i></i> MONITORIZARE ACTIVĂ</span>
-</div>
-<div aria-label="Hartă schematică decorativă" class="nexus-map-stage">
-<div class="nexus-map-grid"></div><div class="nexus-map-rings"></div>
-<svg aria-hidden="true" class="nexus-map-lines" preserveaspectratio="none" viewbox="0 0 760 340">
-<path d="M-20 245 L120 188 L205 205 L290 116 L390 142 L470 64 L585 98 L780 20"></path>
-<path d="M20 20 L145 90 L205 205 L350 255 L470 210 L585 98 L720 150"></path>
-<path d="M-10 315 L130 270 L290 116 L380 15 M350 255 L450 320 L585 98 L760 285"></path>
-<path d="M90 0 L145 90 L310 72 L470 64 L640 0"></path>
-</svg>
-<div class="nexus-map-node node-a"><i></i><span>SECTOR 01</span></div>
-<div class="nexus-map-node node-b"><i></i><span>SECTOR 02</span></div>
-<div class="nexus-map-node node-c"><i></i><span>UNITATE MOBILĂ</span></div>
-<div class="nexus-map-center"><span>RO</span><b>HQ</b></div>
-<div class="nexus-map-coords">44°26' · 26°06'<br/>BUCHAREST GRID / RO</div>
-<div class="nexus-map-legend"><span><i class="cyan"></i> CENTRU</span><span><i class="green"></i> ONLINE</span><span><i class="amber"></i> ZONĂ</span></div>
-</div>
-<div class="nexus-map-footer"><span><b>REȚEA OPERAȚIONALĂ</b><small>Conexiune securizată · Canal intern</small></span><span class="nexus-network-status"><i></i> CONECTAT</span></div>
-</article>
-<aside class="nexus-right-stack">
-<article class="nexus-profile-panel">
-<div class="nexus-panel-top"><div><span class="nexus-panel-index">02</span><div><b>IDENTITATE ACTIVĂ</b><small>OPERATOR AUTENTIFICAT</small></div></div><span class="nexus-shield">◆</span></div>
-<div class="nexus-profile-body"><div class="nexus-avatar"><img alt="" onerror="this.style.display='none'" src="/uploads/politia-romana-logo.png"/><span>PR</span></div><div><strong id="nexus-user-name">OPERATOR</strong><small id="nexus-user-rank">PERSONAL POLIȚIE</small><em><i></i> ACCES VALIDAT</em></div></div>
-<div class="nexus-profile-foot"><span>STATUS SESIUNE</span><b>ACTIVĂ</b></div>
-</article>
-<article class="nexus-quick-panel">
-<div class="nexus-panel-top"><div><span class="nexus-panel-index">03</span><div><b>ACȚIUNI RAPIDE</b><small>SCURTĂTURI OPERAȚIONALE</small></div></div></div>
-<div class="nexus-quick-actions">
-<button data-home-section="new-report" type="button"><span>＋</span><b>Raport nou</b><small>Înregistrare</small></button>
-<button data-home-section="my-reports" type="button"><span>▤</span><b>Rapoartele mele</b><small>Arhivă personală</small></button>
-<button data-home-section="personnel" type="button"><span>◎</span><b>Personal</b><small>Director unitate</small></button>
-<button data-home-section="docs" type="button"><span>⌑</span><b>Documente</b><small>Registru intern</small></button>
-</div>
-</article>
-<article class="nexus-system-panel">
-<div class="nexus-system-orbit"><span>●</span></div><div><b>SISTEM OPERAȚIONAL</b><small>Toate serviciile funcționează normal</small></div><strong>100%</strong>
-</article>
-</aside>
-</div>
-<div class="nexus-metrics">
-<article class="nexus-metric metric-cyan"><span class="nexus-metric-icon">▤</span><div><small>RAPOARTE ÎNREGISTRATE</small><strong id="stat-total">0</strong><em>Volum total de activitate</em></div><span class="nexus-metric-code">RPT / 01</span></article>
-<article class="nexus-metric metric-blue"><span class="nexus-metric-icon">▧</span><div><small>DOVEZI ATAȘATE</small><strong id="stat-images">0</strong><em>Documentare vizuală</em></div><span class="nexus-metric-code">EVD / 02</span></article>
-<article class="nexus-metric metric-violet"><span class="nexus-metric-icon">◇</span><div><small>CATEGORII ACTIVE</small><strong id="stat-types">0</strong><em>Tipuri de operațiuni</em></div><span class="nexus-metric-code">OPS / 03</span></article>
-<article class="nexus-metric metric-green"><span class="nexus-metric-icon">◷</span><div><small>ULTIMA ACTIVITATE</small><strong id="stat-last">-</strong><em>Ultima înregistrare</em></div><span class="nexus-metric-code">LOG / 04</span></article>
-</div>
-<div class="nexus-lower-grid">
-<article class="nexus-feed-panel">
-<div class="nexus-panel-top"><div><span class="nexus-panel-index">04</span><div><b>FLUX DE ACTIVITATE</b><small>EVENIMENTE RECENTE DIN CONT</small></div></div><button data-home-section="my-reports" type="button">DESCHIDE ARHIVA ↗</button></div>
-<div class="recent-activity-wrap" id="recent-activity"><div class="empty-state">Se încarcă activitatea...</div></div>
-</article>
-<article class="nexus-events-panel">
-<div class="nexus-panel-top"><div><span class="nexus-panel-index">05</span><div><b>AGENDA OPERAȚIONALĂ</b><small>ȘEDINȚE ȘI EVENIMENTE PROGRAMATE</small></div></div><button class="admin-only" id="open-event-modal-btn" type="button">＋ EVENIMENT</button></div>
-<div class="events-list v5-events-list" id="overview-events-list"><div class="empty-state">Se încarcă evenimentele...</div></div>
-</article>
-</div>
-<section class="nexus-live-logs" id="police-live-ops">
-<div class="nexus-panel-top"><div><span class="nexus-panel-index">06</span><div><b>LOGURI OPERAȚIONALE</b><small>DATE SINCRONIZATE DIN DISCORD</small></div></div><span class="nexus-live-label"><i></i> LIVE</span></div>
-<div class="nexus-log-grid">
-<div><small>DATA RAPORTĂRII</small><b id="police-live-date">ASTĂZI</b></div>
-<div><small>AMENZI APLICATE</small><b id="police-fines-count">0</b></div>
-<div><small>VALOARE AMENZI</small><b id="police-fines-value">0$</b></div>
-<div><small>PERSOANE ÎNCARCERATE</small><b id="police-jails-count">0</b></div>
-<div><small>TIMP TOTAL</small><b id="police-jail-minutes">0</b></div>
-</div>
-</section>
+<section class="dashboard-section active police-overview" id="overview">
+  <div class="police-home-hero">
+    <div class="police-home-copy">
+      <div class="police-home-kicker"><i></i> POLIȚIA ROMÂNĂ <span>•</span> PORTAL INTERN DE COMANDĂ</div>
+      <h1 id="welcome-name">Bun venit în centrul operațional</h1>
+      <div class="police-home-rank"><span class="hero-rank" id="welcome-rank">-</span><span>POLIȚIA ROMÂNĂ</span></div>
+    </div>
+    <div class="police-home-clock">
+      <span id="system-date">-</span>
+      <strong id="system-clock">--:--:--</strong>
+      <small><i></i> SISTEM SINCRONIZAT</small>
+    </div>
+  </div>
+
+  <div class="police-home-grid">
+    <article class="police-feature-card">
+      <div class="police-feature-photo">
+        <div class="police-feature-caption">
+          <small>PREZENȚĂ ȘI SIGURANȚĂ</small>
+          <h2>În serviciul comunității</h2>
+          <p>Un singur centru pentru activitatea, evidența și coordonarea membrilor Poliției Române.</p>
+        </div>
+      </div>
+      <div class="police-feature-foot"><span>Rețea internă securizată · Canal operațional</span><b><i></i> CONECTAT</b></div>
+    </article>
+
+    <div class="police-home-aside">
+      <article class="police-identity-card">
+        <div class="police-identity-head"><div><span class="police-card-kicker">CONT AUTENTIFICAT</span><h3>Identitatea ta</h3></div><span class="police-home-rank">ACCES VALIDAT</span></div>
+        <div class="police-identity-body">
+          <div class="police-identity-seal"><img alt="Emblema Poliției Române" src="/uploads/politia-romana-logo.png"/></div>
+          <div class="police-identity-details"><strong id="nexus-user-name">OPERATOR</strong><small id="nexus-user-rank">PERSONAL POLIȚIE</small><em><i></i> SESIUNE ACTIVĂ</em></div>
+        </div>
+        <div class="police-identity-foot"><span>STATUS CONT</span><b>ACTIV</b></div>
+      </article>
+
+      <article class="police-shortcuts-card">
+        <div class="police-card-head"><div><span class="police-card-kicker">ACCES RAPID</span><h3>Scurtături operaționale</h3></div></div>
+        <div class="police-shortcuts-grid">
+          <button class="police-shortcut" data-home-section="new-report" type="button"><span>＋</span><b>Raport nou</b><small>Înregistrare activitate</small></button>
+          <button class="police-shortcut" data-home-section="my-reports" type="button"><span>▤</span><b>Rapoartele mele</b><small>Arhivă personală</small></button>
+          <button class="police-shortcut" data-home-section="personnel" type="button"><span>♙</span><b>Personal</b><small>Directorul unității</small></button>
+          <button class="police-shortcut" data-home-section="docs" type="button"><span>▣</span><b>Documente</b><small>Registru intern</small></button>
+        </div>
+      </article>
+
+      <article class="police-system-card"><span class="police-system-indicator">✓</span><div class="police-system-copy"><b>Sistem operațional</b><small>Serviciile platformei sunt disponibile</small></div><strong>100%</strong></article>
+    </div>
+  </div>
+
+  <div class="police-home-stats">
+    <article class="police-stat"><span class="police-stat-icon">▤</span><div class="police-stat-copy"><small>RAPOARTE ÎNREGISTRATE</small><strong id="stat-total">0</strong><em>Volum total de activitate</em></div></article>
+    <article class="police-stat"><span class="police-stat-icon">▧</span><div class="police-stat-copy"><small>DOVEZI ATAȘATE</small><strong id="stat-images">0</strong><em>Documentare vizuală</em></div></article>
+    <article class="police-stat"><span class="police-stat-icon">◇</span><div class="police-stat-copy"><small>CATEGORII ACTIVE</small><strong id="stat-types">0</strong><em>Tipuri de operațiuni</em></div></article>
+    <article class="police-stat"><span class="police-stat-icon">◷</span><div class="police-stat-copy"><small>ULTIMA ACTIVITATE</small><strong id="stat-last">-</strong><em>Ultima înregistrare</em></div></article>
+  </div>
+
+  <div class="police-home-lower">
+    <article class="police-feed-card">
+      <div class="police-card-head"><div><span class="police-card-kicker">ISTORIC PERSONAL</span><h3>Activitate recentă</h3></div><button class="police-panel-action" data-home-section="my-reports" type="button">VEZI ARHIVA ↗</button></div>
+      <div class="recent-activity-wrap" id="recent-activity"><div class="empty-state">Se încarcă activitatea...</div></div>
+    </article>
+    <article class="police-events-card">
+      <div class="police-card-head"><div><span class="police-card-kicker">CALENDAR INTERN</span><h3>Ședințe și evenimente</h3></div><button class="police-panel-action admin-only" id="open-event-modal-btn" type="button">＋ EVENIMENT</button></div>
+      <div class="events-list v5-events-list" id="overview-events-list"><div class="empty-state">Se încarcă evenimentele...</div></div>
+    </article>
+  </div>
+
+  <section class="police-logs-card" id="police-live-ops">
+    <div class="police-card-head"><div><span class="police-card-kicker">DATE SINCRONIZATE</span><h3>Indicatori operaționali</h3></div><span class="police-panel-action">ACTUALIZARE LIVE</span></div>
+    <div class="police-logs-grid">
+      <div class="police-log-item"><small>DATA RAPORTĂRII</small><strong id="police-live-date">ASTĂZI</strong></div>
+      <div class="police-log-item"><small>AMENZI APLICATE</small><strong id="police-fines-count">0</strong></div>
+      <div class="police-log-item"><small>VALOARE AMENZI</small><strong id="police-fines-value">0$</strong></div>
+      <div class="police-log-item"><small>PERSOANE ÎNCARCERATE</small><strong id="police-jails-count">0</strong></div>
+      <div class="police-log-item"><small>TIMP TOTAL</small><strong id="police-jail-minutes">0</strong></div>
+    </div>
+  </section>
 </section>
 <!-- =================================================
                  ACTIVITĂȚI

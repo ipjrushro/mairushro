@@ -1,0 +1,353 @@
+/* ================================================================
+   POLIȚIA ROMÂNĂ — COMMAND EXPERIENCE V4
+   Rebuilt visual system for every dashboard section.
+   JavaScript hooks, IDs, data attributes and forms are preserved.
+   ================================================================ */
+:root{
+  --pr-bg:#0a1725;
+  --pr-bg-soft:#0d1d2e;
+  --pr-sidebar:#071422;
+  --pr-panel:#12263a;
+  --pr-panel-2:#172e44;
+  --pr-panel-3:#1b354d;
+  --pr-line:rgba(151,184,213,.14);
+  --pr-line-strong:rgba(151,184,213,.24);
+  --pr-text:#f2f6fa;
+  --pr-muted:#9aafc2;
+  --pr-subtle:#718ba3;
+  --pr-accent:var(--display-primary,#3987c8);
+  --pr-accent-bright:#67b5ec;
+  --pr-red:#d96870;
+  --pr-green:#45c59b;
+  --pr-gold:#d6b46f;
+  --pr-shadow:0 18px 45px rgba(0,0,0,.22);
+  --pr-radius:18px;
+  color-scheme:dark;
+}
+html,body{width:100%;min-width:320px;max-width:100%;margin:0;overflow-x:hidden!important;background:var(--pr-bg)!important;color:var(--pr-text)!important}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:14px!important;line-height:1.55!important;letter-spacing:0!important}
+body *{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 0%,rgba(49,120,176,.12),transparent 30%),radial-gradient(ellipse at 0% 100%,rgba(32,87,135,.10),transparent 35%),linear-gradient(145deg,#091726,#0b1a2a 50%,#0a1725)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+a{color:inherit}
+
+/* APP GRID + LEFT NAV */
+.command-app{display:grid!important;grid-template-columns:264px minmax(0,1fr)!important;gap:0!important;width:100%!important;min-height:100vh!important;margin:0!important;padding:0!important;overflow:visible!important}
+.command-sidebar{position:fixed!important;inset:0 auto 0 0!important;z-index:800!important;width:264px!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:17px 14px 14px!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;border:0!important;border-right:1px solid rgba(133,177,212,.18)!important;border-radius:0!important;background:linear-gradient(180deg,#0b1d30 0%,#081827 58%,#071320 100%)!important;box-shadow:12px 0 45px rgba(0,0,0,.18)!important;scrollbar-width:thin;scrollbar-color:#34546f transparent}
+.command-sidebar::-webkit-scrollbar{width:5px}.command-sidebar::-webkit-scrollbar-thumb{background:#34546f;border-radius:10px}
+.sidebar-brand{position:relative!important;display:grid!important;grid-template-columns:58px 1fr!important;grid-template-rows:auto auto auto!important;align-items:center!important;column-gap:12px!important;min-height:0!important;padding:14px 12px!important;margin:0 0 23px!important;border:1px solid rgba(131,181,221,.19)!important;border-radius:16px!important;text-align:left!important;overflow:hidden!important;background:linear-gradient(125deg,rgba(8,24,40,.22),rgba(8,24,40,.95)),url('/uploads/politia-cover.jpg') center 46%/cover!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important}
+.sidebar-brand::after{content:"PORTAL INTERN";position:absolute;right:11px;top:10px;padding:4px 7px;border:1px solid rgba(117,181,226,.24);border-radius:20px;background:rgba(5,18,31,.74);color:#a7d7f6;font-size:7px;font-weight:850;letter-spacing:1.25px}
+.police-mark{grid-column:1;grid-row:1/4!important;width:56px!important;height:56px!important;display:grid!important;place-items:center!important;margin:0!important;padding:5px!important;border:1px solid rgba(180,212,237,.3)!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important;box-shadow:0 7px 22px rgba(0,0,0,.22)!important}
+.police-real-logo{width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;filter:none!important}
+.sidebar-brand>strong{grid-column:2;grid-row:1;align-self:end;margin-top:12px;color:#fff!important;font-size:12px!important;font-weight:900!important;letter-spacing:1.15px!important;line-height:1.25!important}
+.sidebar-brand .command-name{grid-column:2;grid-row:2;color:#85c9f3!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.45px!important;line-height:1.35!important}
+.sidebar-brand .department-name,.sidebar-brand .v5-brand-quote{grid-column:1/3;color:#b6cadd!important;font-size:8px!important;line-height:1.45!important;letter-spacing:.6px!important;margin-top:10px!important}
+.sidebar-group-title{display:block!important;padding:0 10px 9px!important;margin:0!important;color:#6f8da9!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.5px!important;line-height:1.2!important}
+.sidebar-nav{display:flex!important;flex-direction:column!important;gap:5px!important;width:100%!important;padding:0!important;margin:0!important}
+.sidebar-link{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;min-width:0!important;min-height:43px!important;padding:5px 10px!important;margin:0!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#a8bbcc!important;text-align:left!important;text-decoration:none!important;font-size:10px!important;font-weight:750!important;letter-spacing:.15px!important;line-height:1.25!important;opacity:1!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important}
+.sidebar-link:hover{transform:translateX(2px)!important;background:rgba(80,151,204,.11)!important;border-color:rgba(108,178,226,.15)!important;color:#fff!important}
+.sidebar-link.active{background:linear-gradient(100deg,rgba(52,137,198,.24),rgba(52,137,198,.07))!important;border-color:rgba(92,173,229,.32)!important;color:#fff!important;box-shadow:inset 3px 0 #5aa8dc!important}
+.sidebar-link.active::after{content:"";position:absolute;right:10px;width:6px;height:6px;border-radius:50%;background:#75c5f2;box-shadow:0 0 0 4px rgba(94,176,229,.12)}
+.nav-real-icon{flex:0 0 29px!important;width:29px!important;height:29px!important;display:grid!important;place-items:center!important;border:1px solid rgba(122,168,204,.15)!important;border-radius:9px!important;background:rgba(255,255,255,.035)!important;color:#8eb3d1!important}
+.nav-real-icon svg{width:15px!important;height:15px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.nav-real-label{display:block!important;visibility:visible!important;opacity:1!important;flex:1!important;min-width:0!important;white-space:normal!important;color:inherit!important;font-size:10px!important;font-weight:800!important}
+.sidebar-admin-separator{height:1px!important;margin:14px 7px 13px!important;border:0!important;background:rgba(133,175,209,.16)!important}
+.sidebar-bottom{display:flex!important;flex-direction:column!important;gap:5px!important;margin-top:auto!important;padding-top:18px!important}
+.sidebar-home,.sidebar-logout{min-height:37px!important}
+.sidebar-security{display:flex!important;align-items:center!important;gap:10px!important;margin-top:10px!important;padding:11px!important;border:1px solid rgba(90,179,156,.2)!important;border-radius:12px!important;background:rgba(26,104,89,.1)!important}
+.security-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(70,199,164,.13);color:#69d7b4}
+.sidebar-security strong{display:block!important;color:#a7d9ca!important;font-size:8px!important;letter-spacing:.6px!important}.sidebar-security span{display:block!important;color:#719b91!important;font-size:8px!important}
+
+/* MAIN + TOP BAR */
+.command-main{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;min-width:0!important;width:auto!important;min-height:100vh!important;margin:0!important;padding:0 26px 42px!important;overflow:visible!important}
+.command-topbar{position:sticky!important;top:0!important;z-index:600!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:18px!important;width:100%!important;height:76px!important;min-height:76px!important;margin:0 0 22px!important;padding:0 2px!important;border:0!important;border-bottom:1px solid rgba(137,177,210,.16)!important;border-radius:0!important;background:rgba(10,25,40,.88)!important;backdrop-filter:blur(18px)!important;box-shadow:none!important}
+.v5-topbar-left,.v5-topbar-right{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.v5-grid-btn{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border:1px solid var(--pr-line)!important;border-radius:11px!important;background:var(--pr-panel)!important;color:#c3d6e5!important;font-size:16px!important}
+.v5-search-wrap{width:min(360px,38vw)!important;height:40px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:0 12px!important;border:1px solid var(--pr-line)!important;border-radius:11px!important;background:rgba(255,255,255,.035)!important;color:#8fa9be!important}
+.v5-search-wrap input{min-width:0!important;width:100%!important;border:0!important;outline:0!important;background:transparent!important;color:var(--pr-text)!important;font-size:11px!important}
+.v5-search-wrap kbd{flex:0 0 auto!important;padding:3px 6px!important;border:1px solid var(--pr-line)!important;border-radius:5px!important;background:rgba(255,255,255,.04)!important;color:#8da5ba!important;font-size:8px!important}
+.v8-notification-btn{position:relative!important;width:40px!important;height:40px!important;border:1px solid var(--pr-line)!important;border-radius:11px!important;background:var(--pr-panel)!important;color:#b9cddd!important}
+.v8-notification-count{position:absolute!important;right:-5px!important;top:-5px!important;min-width:17px!important;height:17px!important;display:grid!important;place-items:center!important;border:2px solid var(--pr-bg)!important;border-radius:20px!important;background:#d8666f!important;color:#fff!important;font-size:8px!important;font-weight:900!important}
+.user-menu{display:flex!important;align-items:center!important;gap:10px!important;min-width:180px!important;max-width:260px!important;padding:6px 11px 6px 7px!important;border:1px solid var(--pr-line)!important;border-radius:13px!important;background:var(--pr-panel)!important;color:var(--pr-text)!important;text-align:left!important}
+.user-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;object-fit:cover!important;border:2px solid rgba(99,171,221,.3)!important;border-radius:10px!important;background:#1d3852!important}
+.user-info{display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:1px!important}.user-info strong{overflow:hidden!important;color:#f1f6fa!important;font-size:10px!important;font-weight:850!important;text-overflow:ellipsis!important;white-space:nowrap!important}.user-info span{color:#94b1c8!important;font-size:8px!important;font-weight:800!important;letter-spacing:.45px!important;text-transform:uppercase!important}
+.v5-chevron{color:#8aa6be!important}
+.v8-notification-panel,.v8-user-dropdown{border:1px solid var(--pr-line-strong)!important;border-radius:15px!important;background:#11263a!important;color:var(--pr-text)!important;box-shadow:0 24px 70px rgba(0,0,0,.4)!important;backdrop-filter:blur(18px)!important}
+
+/* SECTION CANVAS */
+.dashboard-content{width:100%!important;max-width:1580px!important;min-width:0!important;margin:0 auto!important;padding:0 0 28px!important}
+.dashboard-section{width:100%!important;min-width:0!important;animation:prSectionIn .28s ease both!important}
+.dashboard-section:not(.active){display:none!important}
+@keyframes prSectionIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.dashboard-panel,.panel,.content-card,.admin-card,.form-panel,.report-card,.leave-card,.stat-card,.weapon-rank,.guide-section-card,.test-manager-tab,.complaints-admin-panel,.meeting-attendance-panel,.v8-setting-card{border:1px solid var(--pr-line)!important;border-radius:16px!important;background:linear-gradient(150deg,var(--pr-panel),#102337)!important;color:var(--pr-text)!important;box-shadow:var(--pr-shadow)!important}
+.empty-state{padding:24px!important;color:var(--pr-muted)!important;text-align:center!important}
+
+/* NEW HOME: WELCOME HERO */
+.police-home-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:220px;padding:31px 32px;margin:0 0 18px;overflow:hidden;border:1px solid rgba(128,177,213,.22);border-radius:21px;background:linear-gradient(90deg,rgba(5,19,32,.96) 0%,rgba(7,25,42,.81) 48%,rgba(7,25,42,.25) 100%),linear-gradient(0deg,rgba(3,14,24,.35),transparent 70%),url('/uploads/politia-cover.jpg') center 43%/cover;box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.police-home-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(47,126,185,.15),transparent 54%)}
+.police-home-copy{max-width:720px}.police-home-kicker{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#9bc9e9;font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.police-home-kicker i{width:7px;height:7px;border-radius:50%;background:#55d4ae;box-shadow:0 0 0 5px rgba(85,212,174,.12)}
+.police-home-hero h1{margin:0 0 11px!important;color:#fff!important;font-size:clamp(26px,3vw,39px)!important;font-weight:900!important;line-height:1.1!important;letter-spacing:-1.3px!important;text-shadow:0 4px 22px rgba(0,0,0,.25)!important}
+.police-home-rank{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(145,196,231,.26);border-radius:8px;background:rgba(5,18,31,.56);color:#d7e8f4;font-size:9px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;backdrop-filter:blur(12px)}
+.police-home-rank .hero-rank{color:#f1ce86}.police-home-clock{flex:0 0 auto;min-width:176px;padding:14px 16px;border:1px solid rgba(146,195,226,.24);border-radius:14px;background:rgba(7,22,37,.72);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.police-home-clock span{display:block;color:#a6bfd2;font-size:9px;text-transform:capitalize}.police-home-clock strong{display:block;margin:3px 0;color:#fff;font-size:26px;font-weight:850;line-height:1.25;letter-spacing:1px;font-variant-numeric:tabular-nums}.police-home-clock small{display:flex;align-items:center;gap:7px;color:#80d8b8;font-size:8px;font-weight:850;letter-spacing:1px}.police-home-clock small i{width:6px;height:6px;border-radius:50%;background:#55d4a9}
+.police-home-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(315px,.8fr);gap:17px;margin-bottom:17px}
+.police-feature-card,.police-identity-card,.police-shortcuts-card,.police-system-card,.police-feed-card,.police-events-card,.police-logs-card{min-width:0;border:1px solid var(--pr-line);border-radius:17px;background:linear-gradient(145deg,#142a40,#102237);box-shadow:var(--pr-shadow);overflow:hidden}
+.police-feature-photo{position:relative;min-height:295px;display:flex;align-items:flex-end;padding:22px;background:linear-gradient(0deg,rgba(3,13,22,.88),rgba(3,13,22,.02) 72%),url('/uploads/politia-secondary.jpg') center 44%/cover}
+.police-feature-photo::after{content:"POLIȚIA ROMÂNĂ  /  SERVICIU ȘI SIGURANȚĂ";position:absolute;right:18px;top:17px;padding:7px 10px;border:1px solid rgba(220,237,248,.26);border-radius:6px;background:rgba(5,18,31,.55);color:#dcebf5;font-size:8px;font-weight:900;letter-spacing:1.2px;backdrop-filter:blur(10px)}
+.police-feature-caption{max-width:450px}.police-feature-caption small{display:block;margin-bottom:7px;color:#9fd0f0;font-size:8px;font-weight:900;letter-spacing:1.8px}.police-feature-caption h2{margin:0 0 6px;color:#fff;font-size:22px;font-weight:900;letter-spacing:-.4px}.police-feature-caption p{margin:0;color:#c4d2df;font-size:11px;line-height:1.6}
+.police-feature-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(7,20,34,.55)}.police-feature-foot span{color:#91a9bd;font-size:9px}.police-feature-foot b{display:flex;align-items:center;gap:7px;color:#76d6b6;font-size:8px;letter-spacing:1px}.police-feature-foot b i{width:6px;height:6px;border-radius:50%;background:#51cda6}
+.police-home-aside{display:flex;flex-direction:column;gap:13px;min-width:0}
+.police-identity-head,.police-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--pr-line)}
+.police-card-kicker{display:block;margin-bottom:3px;color:#7da9ca;font-size:8px;font-weight:900;letter-spacing:1.5px}.police-card-head h3,.police-identity-head h3{margin:0;color:#eef5fa;font-size:11px;font-weight:900;letter-spacing:.45px}
+.police-identity-body{display:flex;align-items:center;gap:13px;padding:17px}.police-identity-seal{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid rgba(112,177,220,.25);border-radius:14px;background:#eef5fa;overflow:hidden}.police-identity-seal img{width:100%;height:100%;object-fit:contain;padding:4px}.police-identity-details{min-width:0}.police-identity-details strong{display:block;overflow:hidden;color:#f5f8fb;font-size:12px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}.police-identity-details small{display:block;margin-top:3px;color:#9eb4c7;font-size:9px;font-weight:800;text-transform:uppercase}.police-identity-details em{display:flex;align-items:center;gap:6px;margin-top:7px;color:#72d3b1;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.8px}.police-identity-details em i{width:6px;height:6px;border-radius:50%;background:#4fd0a5}
+.police-identity-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--pr-line);color:#8da6ba;font-size:8px;font-weight:800;letter-spacing:.8px}.police-identity-foot b{color:#70d5b3}
+.police-shortcuts-card .police-card-head{border-bottom:0}.police-shortcuts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 12px 13px}.police-shortcut{min-height:74px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:11px 12px;border:1px solid rgba(139,178,209,.15);border-radius:12px;background:rgba(5,19,33,.36);color:#eaf3f9;text-align:left;transition:transform .18s,border-color .18s,background .18s}.police-shortcut:hover{transform:translateY(-2px);border-color:rgba(105,176,224,.4);background:rgba(46,111,159,.18)}.police-shortcut>span{color:#7fc3ed;font-size:16px;line-height:1}.police-shortcut b{font-size:10px;font-weight:900}.police-shortcut small{color:#8ea7bb;font-size:8px}
+.police-system-card{display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid rgba(88,186,153,.18);border-radius:13px;background:rgba(25,112,89,.09)}.police-system-indicator{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:rgba(69,197,155,.12);color:#6bdbb7}.police-system-copy{flex:1}.police-system-copy b{display:block;color:#c8e7dc;font-size:9px}.police-system-copy small{color:#83aa9f;font-size:8px}.police-system-card>strong{color:#70dcb8;font-size:18px;font-weight:900}
+.police-home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 17px}.police-stat{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--pr-line);border-radius:15px;background:linear-gradient(145deg,#142a40,#102236);box-shadow:0 10px 25px rgba(0,0,0,.14)}.police-stat-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(107,177,225,.2);border-radius:12px;background:rgba(60,139,193,.13);color:#80c8f2;font-size:17px}.police-stat-copy{min-width:0}.police-stat-copy small{display:block;color:#91a9bd;font-size:8px;font-weight:850;letter-spacing:.8px}.police-stat-copy strong{display:block;margin:3px 0;color:#f5f8fc;font-size:24px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.police-stat-copy em{display:block;overflow:hidden;color:#738da4;font-size:8px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.police-home-lower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;margin-bottom:17px}.police-feed-card,.police-events-card{min-height:220px}.police-panel-action{padding:7px 10px;border:1px solid var(--pr-line);border-radius:8px;background:rgba(60,132,183,.12);color:#a6d7f5;font-size:8px;font-weight:900;letter-spacing:.5px}.police-feed-card .recent-activity-wrap,.police-events-card .events-list{padding:12px 15px}.police-logs-card{padding:0 16px 14px}.police-logs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding-top:14px}.police-log-item{padding:11px;border:1px solid var(--pr-line);border-radius:10px;background:rgba(4,17,29,.26)}.police-log-item small{display:block;color:#88a2b9;font-size:8px;font-weight:850;letter-spacing:.5px}.police-log-item strong{display:block;margin-top:5px;color:#f0f5f9;font-size:15px;font-weight:900}
+
+/* CATEGORY PAGE HEADERS */
+.section-title{position:relative;isolation:isolate;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-height:124px!important;padding:22px 25px!important;margin:0 0 18px!important;overflow:hidden!important;border:1px solid rgba(132,177,210,.2)!important;border-radius:17px!important;background:linear-gradient(90deg,rgba(7,22,37,.96),rgba(9,28,47,.79)),url('/uploads/politia-cover.jpg') center 42%/cover!important;box-shadow:var(--pr-shadow)!important}
+.section-title::after{content:"";position:absolute;right:0;top:0;bottom:0;width:38%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(65,143,194,.13))}
+.section-title>span{display:block!important;margin-bottom:7px!important;color:#8fc9ed!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.9px!important;text-transform:uppercase!important}
+.section-title h2{margin:0!important;color:#f6f9fc!important;font-size:26px!important;font-weight:900!important;letter-spacing:-.6px!important;line-height:1.2!important}
+#my-reports .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/card-rapoarte-hd.jpg')!important}
+#personnel .section-title,#profile .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/card-personal-hd.jpg')!important}
+#docs .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/politia-secondary.jpg')!important}
+#penal-code .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/card-cod-penal-hd.jpg')!important}
+#admin .section-title,#blacklist .section-title,#leadership .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/card-admin-hd.jpg')!important}
+#meeting-attendance .section-title{background-image:linear-gradient(90deg,rgba(7,22,37,.95),rgba(9,28,47,.72)),url('/uploads/card-personal-hd.jpg')!important}
+
+/* ACTIVITIES */
+#activities .home-launcher{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#activities .home-launcher-head{position:relative;isolation:isolate;min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:25px 27px!important;margin:0 0 17px!important;overflow:hidden;border:1px solid var(--pr-line-strong);border-radius:18px;background:linear-gradient(90deg,rgba(6,21,36,.96),rgba(8,25,42,.66)),url('/uploads/politia-cover.jpg') center 40%/cover!important}
+#activities .home-launcher-kicker{color:#92c9eb!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.8px!important}
+#activities .home-launcher-head h2{margin:4px 0 0!important;color:#fff!important;font-size:30px!important;font-weight:900!important;letter-spacing:-.8px!important}
+#activities .home-launcher-head p{max-width:350px;margin:0!important;color:#c0d0de!important;font-size:11px!important;line-height:1.55!important}
+.home-actions-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+.home-action-card{position:relative!important;min-height:170px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;padding:19px!important;overflow:hidden!important;border:1px solid var(--pr-line)!important;border-radius:15px!important;background:linear-gradient(145deg,#162d43,#102338)!important;color:#edf4f9!important;text-align:left!important;box-shadow:0 12px 27px rgba(0,0,0,.14)!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+.home-action-card::after{content:"";position:absolute;right:-30px;bottom:-48px;width:125px;height:125px;border:1px solid rgba(124,182,222,.08);border-radius:50%;box-shadow:0 0 0 14px rgba(124,182,222,.025),0 0 0 29px rgba(124,182,222,.02)}
+.home-action-card:hover{transform:translateY(-4px)!important;border-color:rgba(107,183,232,.4)!important;box-shadow:0 18px 34px rgba(0,0,0,.23)!important}
+.home-action-icon{width:37px!important;height:37px!important;display:grid!important;place-items:center!important;margin:0 0 15px!important;border:1px solid rgba(110,181,229,.21)!important;border-radius:11px!important;background:rgba(58,143,201,.15)!important;color:#8bcef3!important;font-size:17px!important}
+.home-action-card h3{margin:0 0 6px!important;color:#f1f6fa!important;font-size:11px!important;font-weight:900!important;letter-spacing:.4px!important}
+.home-action-card p{max-width:95%;margin:0!important;color:#9db1c3!important;font-size:9px!important;line-height:1.55!important}
+.home-action-arrow{position:absolute!important;right:17px!important;bottom:15px!important;color:#80c2e9!important;font-size:15px!important}
+.transfer-card-status{display:flex;align-items:center;gap:8px;margin-top:12px;color:#9fc4de;font-size:8px;font-weight:900}
+
+/* GUIDE + PROMOTION + REPORT HEADERS */
+#general-guide .guide-page,#promotion-requirements .upreq-page{display:flex;flex-direction:column;gap:16px}
+#general-guide .guide-hero,#promotion-requirements .upreq-hero{position:relative;isolation:isolate;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:25px 27px!important;overflow:hidden;border:1px solid var(--pr-line-strong);border-radius:17px;background:linear-gradient(90deg,rgba(6,21,36,.96),rgba(7,25,41,.68)),url('/uploads/card-admin-hd.jpg') center 42%/cover!important}
+#general-guide .guide-kicker,#promotion-requirements .upreq-eyebrow{color:#9bcbea!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.6px!important}
+#general-guide .guide-hero h2,#promotion-requirements .upreq-hero h2{margin:7px 0!important;color:#fff!important;font-size:28px!important;font-weight:900!important;letter-spacing:-.7px!important}
+#general-guide .guide-hero p,#promotion-requirements .upreq-hero p{max-width:700px;margin:0!important;color:#c2d0dc!important;font-size:11px!important}
+#general-guide .guide-tabs,#promotion-requirements .upreq-flow{display:flex!important;gap:9px!important;flex-wrap:wrap!important}
+.guide-tab{min-height:41px!important;padding:0 16px!important;border:1px solid var(--pr-line)!important;border-radius:10px!important;background:#132a40!important;color:#a9bfd1!important;font-size:9px!important;font-weight:900!important;letter-spacing:.6px!important}
+.guide-tab.active{border-color:rgba(96,178,230,.38)!important;background:rgba(48,126,180,.2)!important;color:#e5f4fe!important;box-shadow:inset 0 -2px #69b5e5!important}
+.guide-panel{min-width:0}.guide-section-card{padding:20px!important}.guide-section-head{padding-bottom:14px!important;border-bottom:1px solid var(--pr-line)!important}.guide-section-head h3{margin:3px 0 0!important;color:#f0f6fa!important;font-size:16px!important}.guide-alert{margin:15px 0!important;padding:13px 15px!important;border:1px solid rgba(214,180,111,.22)!important;border-left:3px solid var(--pr-gold)!important;border-radius:10px!important;background:rgba(155,113,43,.1)!important;color:#d9c9a8!important;font-size:10px!important}
+#promotion-requirements .upreq-rank{flex:1 1 270px!important;min-width:250px!important;padding:18px!important;border:1px solid var(--pr-line)!important;border-radius:15px!important;background:#142b41!important;box-shadow:var(--pr-shadow)!important}
+#promotion-requirements .upreq-rank h3{color:#f1f6fa!important}
+
+#new-report .report-premium-shell{max-width:1120px!important;margin:0 auto!important}
+#new-report .report-premium-hero{position:relative;isolation:isolate;min-height:180px!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;padding:25px 28px!important;margin:0 0 15px!important;overflow:hidden!important;border:1px solid var(--pr-line-strong)!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(6,20,35,.97),rgba(7,25,42,.75)),url('/uploads/card-rapoarte-hd.jpg') center 48%/cover!important}
+#new-report .report-kicker{color:#9dccef!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.8px!important}
+#new-report .report-premium-hero h2{margin:6px 0!important;color:#fff!important;font-size:29px!important;font-weight:900!important;letter-spacing:-.8px!important}
+#new-report .report-premium-hero p{margin:0!important;color:#c4d2df!important;font-size:11px!important}
+#new-report .report-flow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0 0 15px!important}
+#new-report .report-flow-step{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;padding:12px!important;border:1px solid var(--pr-line)!important;border-radius:12px!important;background:#142a40!important}
+#new-report .report-flow-num{width:29px!important;height:29px!important;flex:0 0 29px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:rgba(68,151,207,.16)!important;color:#92d2f4!important;font-size:10px!important;font-weight:900!important}
+#new-report .report-flow-copy small{display:block!important;color:#7897b0!important;font-size:7px!important;font-weight:900!important;letter-spacing:.8px!important}#new-report .report-flow-copy strong{display:block!important;color:#e7eff5!important;font-size:9px!important}
+#new-report .report-premium-form{display:grid!important;gap:12px!important}
+#new-report .report-field-card{padding:17px!important;border:1px solid var(--pr-line)!important;border-radius:14px!important;background:linear-gradient(145deg,#152d43,#102337)!important;box-shadow:0 10px 28px rgba(0,0,0,.12)!important}
+#new-report .report-field-card label{color:#9bbbd2!important;font-size:9px!important;font-weight:900!important;letter-spacing:.8px!important}
+#new-report .report-type-trigger{border:1px solid var(--pr-line-strong)!important;border-radius:11px!important;background:#0d2032!important;color:#f0f5f9!important}
+#new-report .report-dropzone{border:1px dashed rgba(113,181,224,.38)!important;border-radius:13px!important;background:rgba(53,125,179,.07)!important}
+
+/* TABLES, PERSONNEL AND REPORT LISTS */
+#my-reports .reports-list,#admin .reports-list{display:grid;gap:12px}
+#personnel .personnel-summary{display:inline-flex!important;align-items:center!important;gap:12px!important;padding:12px 16px!important;margin:0 0 14px!important;border:1px solid var(--pr-line)!important;border-radius:12px!important;background:#132a40!important}
+.personnel-summary>span{color:#8da8be!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important}.personnel-summary>strong{color:#edf5fa!important;font-size:23px!important;font-weight:900!important}
+#personnel-container,#my-reports-container,#admin-reports-container{min-width:0!important}
+#personnel-container .dashboard-panel{padding:17px!important}
+#personnel-container .personnel-card{border:1px solid var(--pr-line)!important;border-radius:15px!important;background:linear-gradient(145deg,#172e44,#102337)!important;box-shadow:0 12px 28px rgba(0,0,0,.13)!important;transition:transform .18s,border-color .18s!important}
+#personnel-container .personnel-card:hover{transform:translateY(-2px)!important;border-color:rgba(105,179,227,.38)!important}
+#my-reports .reports-list>*{border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#142a40!important;box-shadow:0 10px 25px rgba(0,0,0,.13)!important}
+.personnel-card,.report-item,.report-entry{color:var(--pr-text)!important}
+#docs .docs-toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:13px!important;margin-bottom:14px!important;padding:14px!important;border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#132a40!important}
+#docs .docs-toolbar-left,#docs .docs-toolbar-right{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;min-width:0!important}
+#docs .docs-search{width:min(370px,100%)!important;min-height:39px!important}
+#docs .docs-table-panel{padding:9px!important}
+.docs-table-scroll{width:100%!important;overflow:auto!important;border-radius:10px!important}
+table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;color:#dbe7f0!important;font-size:10px!important}
+thead th{position:sticky!important;top:0!important;padding:12px 11px!important;border:0!important;border-bottom:1px solid rgba(130,177,211,.2)!important;background:#1a354e!important;color:#a8c9df!important;font-size:8px!important;font-weight:900!important;letter-spacing:.65px!important;text-align:left!important;white-space:nowrap!important}
+tbody tr{background:rgba(5,18,31,.25)!important;transition:background .15s!important}tbody tr:nth-child(even){background:rgba(255,255,255,.018)!important}tbody tr:hover{background:rgba(58,135,190,.11)!important}
+tbody td{padding:11px!important;border:0!important;border-bottom:1px solid rgba(135,174,205,.1)!important;color:#d7e4ee!important;vertical-align:middle!important}
+
+/* LEAVE, ATTENDANCE, PENAL CODE, ADMIN */
+#leave .leave-premium-head{position:relative;isolation:isolate;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:20px!important;min-height:170px!important;padding:23px 26px!important;margin:0 0 16px!important;overflow:hidden!important;border:1px solid var(--pr-line-strong)!important;border-radius:17px!important;background:linear-gradient(90deg,rgba(6,20,35,.96),rgba(7,25,42,.78)),url('/uploads/card-personal-hd.jpg') center 48%/cover!important}
+#leave .leave-eyebrow{color:#98c9e8!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.8px!important}#leave .leave-premium-head h2{margin:5px 0!important;color:#fff!important;font-size:27px!important;font-weight:900!important}#leave .leave-premium-head p{max-width:700px!important;margin:0!important;color:#c2d1de!important;font-size:10px!important}
+#leave .leave-balance-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-bottom:15px!important}
+#leave .leave-balance-card{padding:17px!important;border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#142a40!important;box-shadow:var(--pr-shadow)!important}
+#leave .leave-request-panel{overflow:hidden!important}.leave-request-top{padding:16px 19px!important;border-bottom:1px solid var(--pr-line)!important;background:rgba(52,131,185,.08)!important}.leave-request-top strong{color:#e8f4fb!important;font-size:10px!important}.leave-request-top span{color:#8da9bf!important;font-size:8px!important}
+#leave .leave-request-body{padding:18px!important}.leave-form-block{border:1px solid var(--pr-line)!important;border-radius:12px!important;background:rgba(5,18,31,.25)!important}
+#meeting-attendance .meeting-attendance-panel{padding:18px!important}.meeting-attendance-grid{gap:12px!important}
+#penal-code .penal-code-shell{display:grid!important;grid-template-columns:245px minmax(0,1fr)!important;gap:14px!important}
+#penal-code .penal-sidebar{position:static!important;width:auto!important;max-height:none!important;padding:14px!important;border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#132a40!important;box-shadow:none!important}
+#penal-code .penal-articles,#penal-code .penal-calculator{border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#132a40!important;color:var(--pr-text)!important}
+#leadership .leadership-grid{gap:14px!important}#admin .stats-grid,#blacklist .blacklist-stats{gap:12px!important}
+#admin .stat-card,#blacklist .blacklist-stat{padding:18px!important;border:1px solid var(--pr-line)!important;border-radius:14px!important;background:#142a40!important}
+
+/* INPUTS AND CONTROLS */
+input:not([type=checkbox]):not([type=radio]),select,textarea{max-width:100%!important;min-height:39px!important;padding:9px 11px!important;border:1px solid rgba(139,177,207,.21)!important;border-radius:9px!important;outline:none!important;background:#0b1e30!important;color:#edf5fa!important;font-size:11px!important;box-shadow:none!important}
+textarea{min-height:100px!important;resize:vertical!important}
+input::placeholder,textarea::placeholder{color:#718ba2!important}
+input:focus,select:focus,textarea:focus{border-color:rgba(91,174,229,.65)!important;box-shadow:0 0 0 3px rgba(61,142,201,.14)!important}
+label{color:#a9bfd1!important;font-size:9px!important;font-weight:850!important;letter-spacing:.35px!important}
+button.primary-btn,button.primary-button,.primary-btn,.primary-button,.btn-primary{min-height:36px!important;padding:8px 13px!important;border:1px solid rgba(112,185,232,.25)!important;border-radius:9px!important;background:linear-gradient(135deg,#286fa4,#1b5684)!important;color:#f4f9fc!important;font-size:9px!important;font-weight:900!important;letter-spacing:.3px!important;box-shadow:0 6px 15px rgba(0,0,0,.13)!important}
+button:not(:disabled):hover{filter:brightness(1.08)}button:focus-visible,a:focus-visible{outline:2px solid #78c5f2!important;outline-offset:3px!important}button:disabled{opacity:.55!important;cursor:not-allowed!important}
+
+/* PROFILE + SETTINGS */
+#profile .profile-title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#profile .profile-main-card{border:1px solid var(--pr-line)!important;border-radius:18px!important;background:linear-gradient(145deg,#152d43,#0f2235)!important;box-shadow:var(--pr-shadow)!important;overflow:hidden!important}
+#profile .profile-v4-watermark{color:rgba(145,190,222,.035)!important}
+#display-settings .v8-settings-hero{padding:24px!important;border:1px solid var(--pr-line)!important;border-radius:16px!important;background:linear-gradient(100deg,rgba(7,22,37,.95),rgba(9,28,47,.8)),url('/uploads/politia-cover.jpg') center/cover!important}
+#display-settings .v8-settings-hero h2{color:#fff!important}#display-settings .v8-setting-card{padding:17px!important}
+
+/* MODALS + NOTIFICATIONS */
+.modal,.modal-content,.modal-dialog,.v8-notification-panel,.v8-user-dropdown,.transfer-modal-root>div{border:1px solid rgba(130,181,218,.23)!important;border-radius:17px!important;background:linear-gradient(145deg,#142c42,#0b1d2e)!important;color:#eef5fa!important;box-shadow:0 28px 90px rgba(0,0,0,.55)!important;backdrop-filter:blur(20px)!important}
+.modal h2,.modal h3,.modal strong{color:#f1f6fa!important}.modal p,.modal label{color:#a9bfd0!important}
+
+/* LIGHT MODE OPTION — preserves existing display settings */
+body.v8-light-mode{--pr-bg:#eef3f7;--pr-bg-soft:#f5f8fb;--pr-panel:#fff;--pr-panel-2:#f7fafc;--pr-panel-3:#eef4f8;--pr-line:rgba(31,67,96,.13);--pr-line-strong:rgba(31,67,96,.22);--pr-text:#142b40;--pr-muted:#5e7488;--pr-subtle:#71869a;color-scheme:light}
+body.v8-light-mode::before{background:linear-gradient(145deg,#eaf0f5,#f5f8fb)!important}
+body.v8-light-mode .command-main{background:transparent!important}
+body.v8-light-mode .command-topbar{background:rgba(246,250,253,.92)!important;border-color:rgba(31,67,96,.12)!important}
+body.v8-light-mode .police-feature-card,body.v8-light-mode .police-identity-card,body.v8-light-mode .police-shortcuts-card,body.v8-light-mode .police-feed-card,body.v8-light-mode .police-events-card,body.v8-light-mode .police-stat,body.v8-light-mode .dashboard-panel,body.v8-light-mode .panel,body.v8-light-mode .content-card,body.v8-light-mode .admin-card,body.v8-light-mode .form-panel,body.v8-light-mode .report-card,body.v8-light-mode .leave-card,body.v8-light-mode .stat-card,body.v8-light-mode .weapon-rank,body.v8-light-mode .guide-section-card,body.v8-light-mode .test-manager-tab,body.v8-light-mode .complaints-admin-panel,body.v8-light-mode .meeting-attendance-panel,body.v8-light-mode .v8-setting-card{background:#fff!important;color:#183149!important;border-color:rgba(31,67,96,.12)!important}
+body.v8-light-mode .police-card-head h3,body.v8-light-mode .police-identity-head h3,body.v8-light-mode .police-stat-copy strong,body.v8-light-mode .police-shortcut b,body.v8-light-mode .section-title h2{color:#fff!important}
+body.v8-light-mode #new-report .report-field-card,body.v8-light-mode #leave .leave-balance-card,body.v8-light-mode #admin .stat-card,body.v8-light-mode #blacklist .blacklist-stat,body.v8-light-mode #docs .docs-toolbar{background:#fff!important;color:#183149!important}
+body.v8-light-mode input:not([type=checkbox]):not([type=radio]),body.v8-light-mode select,body.v8-light-mode textarea{background:#f8fbfd!important;color:#173148!important;border-color:rgba(31,67,96,.2)!important}
+body.v8-light-mode tbody td{color:#2c455b!important}body.v8-light-mode tbody tr{background:#fff!important}body.v8-light-mode tbody tr:nth-child(even){background:#f4f8fb!important}
+
+/* RESPONSIVE */
+@media(max-width:1180px){
+ .command-app{grid-template-columns:238px minmax(0,1fr)!important}.command-sidebar{width:238px!important}.command-main{padding:0 18px 35px!important}
+ .police-home-grid{grid-template-columns:minmax(0,1.05fr) minmax(290px,.85fr)}.police-home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .command-app{display:block!important;overflow:visible!important}.command-sidebar{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:12px!important;border-right:0!important;border-bottom:1px solid var(--pr-line)!important}
+ .sidebar-brand{grid-template-columns:48px 1fr!important;min-height:78px!important;margin-bottom:12px!important;padding:9px 11px!important}.police-mark{width:46px!important;height:46px!important}.sidebar-brand>strong{margin-top:8px!important}.sidebar-brand .department-name,.sidebar-brand .v5-brand-quote{display:none!important}
+ .sidebar-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}.sidebar-link{min-height:38px!important;padding:4px 7px!important}.nav-real-icon{width:25px!important;height:25px!important;flex-basis:25px!important}.nav-real-label{font-size:8px!important}.sidebar-admin-separator{grid-column:1/-1!important}.sidebar-bottom{margin-top:10px!important;padding-top:10px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}.sidebar-bottom .sidebar-group-title,.sidebar-security{grid-column:1/-1!important}
+ .command-main{width:100%!important;margin:0!important;padding:0 16px 30px!important}.command-topbar{top:0!important;height:65px!important;min-height:65px!important;margin-bottom:16px!important}
+ .police-home-grid,.police-home-lower{grid-template-columns:1fr!important}.police-home-aside{display:grid!important;grid-template-columns:1fr 1fr!important}.police-system-card{grid-column:1/-1}
+ .police-logs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{font-size:13px!important}.command-main{padding:0 10px 24px!important}.command-topbar{gap:8px!important}.v5-grid-btn{width:34px!important;height:36px!important}.v5-search-wrap{width:min(190px,42vw)!important;height:36px!important}.v5-search-wrap kbd{display:none!important}.user-menu{min-width:0!important;max-width:150px!important;padding:5px!important}.user-avatar{width:30px!important;height:30px!important;flex-basis:30px!important}.user-info strong{max-width:82px!important;font-size:8px!important}.user-info span{font-size:7px!important}.v5-chevron{display:none!important}
+ .sidebar-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sidebar-link{min-height:40px!important}.nav-real-label{font-size:8px!important}.sidebar-bottom{grid-template-columns:1fr 1fr!important}
+ .police-home-hero{min-height:245px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;padding:20px!important}.police-home-hero h1{font-size:27px!important}.police-home-clock{min-width:0!important;width:100%!important;display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;padding:9px 12px!important}.police-home-clock span{grid-column:1}.police-home-clock strong{grid-column:2;grid-row:1/3;font-size:20px!important}.police-home-clock small{grid-column:1}
+ .police-home-aside{grid-template-columns:1fr!important}.police-system-card{grid-column:auto}.police-home-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.police-stat{padding:11px!important;gap:8px!important}.police-stat-icon{width:32px!important;height:32px!important;flex-basis:32px!important}.police-stat-copy small{font-size:7px!important}.police-stat-copy strong{font-size:20px!important}.police-stat-copy em{display:none!important}.police-feature-photo{min-height:220px!important}.police-logs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .section-title{min-height:108px!important;padding:17px!important}.section-title h2{font-size:22px!important}
+ #activities .home-launcher-head{min-height:175px!important;display:block!important;padding:19px!important}#activities .home-launcher-head p{margin-top:10px!important}.home-actions-grid{grid-template-columns:1fr!important}.home-action-card{min-height:128px!important}
+ #new-report .report-flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}#new-report .report-flow-step{padding:9px!important}
+ #leave .leave-premium-head{display:block!important;padding:18px!important}#leave .leave-premium-head>div+div{margin-top:12px!important}#leave .leave-balance-grid{grid-template-columns:1fr!important}
+ #penal-code .penal-code-shell{grid-template-columns:1fr!important}#penal-code .penal-sidebar{max-height:220px!important;overflow:auto!important}
+ #profile .profile-title-row{align-items:flex-start!important;flex-direction:column!important}
+ .guide-tab{flex:1 1 auto!important;padding:0 10px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* SPECIALIST PANELS USED BY ADMINISTRATIVE CATEGORIES */
+#complaints-admin .complaints-admin-hero{position:relative!important;isolation:isolate!important;min-height:165px!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:18px!important;padding:23px 26px!important;margin-bottom:15px!important;overflow:hidden!important;border:1px solid var(--pr-line-strong)!important;border-radius:17px!important;background:linear-gradient(90deg,rgba(6,20,35,.96),rgba(7,25,42,.7)),url('/uploads/card-admin-hd.jpg') center 43%/cover!important}
+#complaints-admin .complaints-admin-kicker{color:#a7cbe3!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.6px!important}
+#complaints-admin .complaints-admin-hero h2{margin:6px 0!important;color:#fff!important;font-size:27px!important;font-weight:900!important}
+#complaints-admin .complaints-admin-hero p{max-width:620px!important;color:#bfd0de!important;font-size:10px!important}
+#complaints-admin .complaints-admin-hero-badge{min-width:100px!important;padding:12px!important;border:1px solid rgba(151,192,220,.25)!important;border-radius:13px!important;background:rgba(5,18,31,.62)!important;text-align:center!important;backdrop-filter:blur(10px)!important}
+#complaints-admin .complaints-admin-hero-badge span{display:block;color:#fff!important;font-size:26px!important;font-weight:900!important}#complaints-admin .complaints-admin-hero-badge small{color:#91bad6!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important}
+#complaints-admin .complaints-admin-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important;margin-bottom:14px!important}
+#complaints-admin .complaints-admin-stats article{position:relative!important;padding:15px!important;border:1px solid var(--pr-line)!important;border-radius:13px!important;background:#142a40!important;box-shadow:0 10px 24px rgba(0,0,0,.13)!important}
+#complaints-admin .complaints-admin-stats article span{display:block!important;color:#8da9bf!important;font-size:8px!important;font-weight:900!important;letter-spacing:.8px!important}#complaints-admin .complaints-admin-stats article strong{display:block!important;margin-top:5px!important;color:#eef5f9!important;font-size:23px!important;font-weight:900!important}
+#test-management .test-manager-shell{display:flex!important;flex-direction:column!important;gap:14px!important}
+#test-management .test-manager-header{position:relative!important;isolation:isolate!important;min-height:160px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding:23px 26px!important;overflow:hidden!important;border:1px solid var(--pr-line-strong)!important;border-radius:17px!important;background:linear-gradient(90deg,rgba(6,20,35,.96),rgba(7,25,42,.7)),url('/uploads/card-personal-hd.jpg') center 43%/cover!important}
+#test-management .test-manager-header>span{color:#a0c9e6!important;font-size:8px!important;font-weight:900!important;letter-spacing:1.6px!important}#test-management .test-manager-header h2{margin:6px 0!important;color:#fff!important;font-size:27px!important;font-weight:900!important}#test-management .test-manager-header p{margin:0!important;color:#c0d0dc!important;font-size:10px!important}
+#test-management .test-manager-tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:9px!important;border:1px solid var(--pr-line)!important;border-radius:13px!important;background:#102338!important}
+#test-management .test-manager-tab-btn{min-height:39px!important;padding:0 14px!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#9eb4c6!important;font-size:8px!important;font-weight:900!important;letter-spacing:.6px!important}
+#test-management .test-manager-tab-btn.active{border-color:rgba(100,179,229,.28)!important;background:rgba(54,130,184,.18)!important;color:#e8f4fb!important}
+#test-management .test-manager-tab{padding:17px!important}
+#test-management .test-manager-toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:13px!important;margin-bottom:14px!important;padding-bottom:13px!important;border-bottom:1px solid var(--pr-line)!important}
+#test-management .test-manager-dept{color:#8ec4e7!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important}
+#blacklist .blacklist-stat span{color:#8ea8bd!important;font-size:8px!important;font-weight:900!important;letter-spacing:.8px!important}#blacklist .blacklist-stat strong{display:block;margin-top:5px!important;color:#eef5fa!important;font-size:23px!important;font-weight:900!important}
+#blacklist .dashboard-panel,#leadership .dashboard-panel,#admin .dashboard-panel{padding:16px!important;margin-bottom:14px!important}
+#leadership .leadership-grid{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:14px!important}
+#leadership .form-panel form{display:grid!important;gap:12px!important}
+#leadership .form-group{padding:12px!important;border:1px solid var(--pr-line)!important;border-radius:11px!important;background:rgba(5,18,31,.22)!important}
+#admin .stats-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-bottom:15px!important}
+#admin .stat-card span{color:#8ea8bd!important;font-size:8px!important;font-weight:900!important;letter-spacing:.8px!important}#admin .stat-card strong{display:block;margin-top:7px!important;color:#f2f7fa!important;font-size:24px!important;font-weight:900!important}
+#profile .profile-readonly-note{margin-bottom:13px!important;padding:12px 15px!important;border:1px solid rgba(103,173,218,.22)!important;border-radius:11px!important;background:rgba(40,111,161,.12)!important;color:#b9d1e4!important;font-size:10px!important}
+#profile .profile-up-card,#profile .profile-up-progress,#profile .profile-activity-list{border:1px solid var(--pr-line)!important;border-radius:13px!important;background:#142a40!important}
+#display-settings .v8-settings-layout{gap:14px!important}#display-settings .v8-settings-breadcrumb{color:#95aec1!important}#display-settings .v8-card-title{color:#b6cadd!important;font-weight:900!important}
+
+/* SHARED CONTENT LISTS AND DETAIL ROWS */
+.recent-activity-wrap>* , .events-list>*{border-bottom:1px solid rgba(136,174,204,.11)!important}
+.recent-activity-wrap>*:last-child,.events-list>*:last-child{border-bottom:0!important}
+.report-status,.status-pill,.status-badge{border-radius:20px!important;font-size:8px!important;font-weight:900!important;letter-spacing:.3px!important}
+.weapon-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.weapon-rank{padding:14px!important}.weapon-rank-top{display:flex!important;align-items:center!important;gap:9px!important}.weapon-rank-top h4{color:#eef5fa!important;font-size:10px!important;font-weight:900!important}.weapon-rank-badge{width:33px!important;height:33px!important;display:grid!important;place-items:center!important;border-radius:10px!important;background:rgba(60,139,195,.15)!important;color:#9ed7f4!important;font-size:9px!important;font-weight:900!important}
+.weapon-chip{display:inline-flex!important;margin:4px 4px 0 0!important;padding:5px 8px!important;border:1px solid var(--pr-line)!important;border-radius:20px!important;background:rgba(5,19,32,.35)!important;color:#b6cbdc!important;font-size:8px!important}
+.guide-steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}.guide-step{padding:15px!important;border:1px solid var(--pr-line)!important;border-radius:13px!important;background:#142a40!important}.guide-step h4{color:#eaf3f9!important;font-size:11px!important}.guide-step ul{padding-left:17px!important;color:#a8bdce!important;font-size:9px!important}
+#docs .docs-admin-badge{color:#a7c7dd!important;font-size:8px!important;font-weight:850!important}
+#docs .docs-empty{padding:25px!important;color:#8ea7bc!important;text-align:center!important}
+#meeting-attendance .meeting-attendance-note{padding:12px 14px!important;border:1px solid rgba(214,180,111,.18)!important;border-radius:10px!important;background:rgba(155,113,43,.08)!important;color:#cfbea0!important;font-size:9px!important}
+#penal-code .penal-sidebar-header{padding-bottom:12px!important;border-bottom:1px solid var(--pr-line)!important}#penal-code .penal-sidebar-header span{color:#8aa7bd!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important}#penal-code .penal-sidebar-header strong{display:block!important;color:#eef5f9!important;font-size:15px!important}
+#penal-code .penal-category-btn{width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:10px!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#a6bbce!important;font-size:9px!important;font-weight:850!important;text-align:left!important}
+#penal-code .penal-category-btn.active{border-color:rgba(103,177,226,.24)!important;background:rgba(53,130,184,.16)!important;color:#e9f4fb!important}
+#penal-code .penal-category-btn small{color:#8fbce0!important}
+
+@media(max-width:900px){
+ #leadership .leadership-grid{grid-template-columns:1fr!important}
+ #complaints-admin .complaints-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #penal-code .penal-code-shell{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+ .weapon-grid,.guide-steps{grid-template-columns:1fr!important}
+ #complaints-admin .complaints-admin-hero{display:block!important;padding:18px!important}
+ #complaints-admin .complaints-admin-hero-badge{display:inline-block!important;margin-top:10px!important}
+ #test-management .test-manager-header{min-height:145px!important;padding:18px!important}
+ #test-management .test-manager-tab{padding:11px!important}
+ #admin .stats-grid{grid-template-columns:1fr!important}
+}
+body.v8-light-mode .police-card-head h3,body.v8-light-mode .police-identity-head h3,body.v8-light-mode .police-identity-details strong,body.v8-light-mode .police-shortcut b,body.v8-light-mode .police-stat-copy strong,body.v8-light-mode .police-log-item strong{color:#183149!important}
+body.v8-light-mode .police-shortcut{border-color:rgba(31,67,96,.12)!important;background:#f7fafc!important;color:#183149!important}
+body.v8-light-mode .police-shortcut small,body.v8-light-mode .police-stat-copy small,body.v8-light-mode .police-stat-copy em,body.v8-light-mode .police-identity-details small,body.v8-light-mode .police-identity-foot span,body.v8-light-mode .police-log-item small{color:#61788d!important}
+body.v8-light-mode .police-identity-card,body.v8-light-mode .police-shortcuts-card,body.v8-light-mode .police-feed-card,body.v8-light-mode .police-events-card,body.v8-light-mode .police-logs-card{background:#fff!important;color:#183149!important;border-color:rgba(31,67,96,.13)!important}
+body.v8-light-mode .police-identity-head,body.v8-light-mode .police-card-head{border-color:rgba(31,67,96,.12)!important}
+body.v8-light-mode .police-system-card{background:#eef8f4!important;border-color:rgba(43,142,112,.18)!important}
+body.v8-light-mode .police-system-copy b{color:#255b4b!important}body.v8-light-mode .police-system-copy small{color:#618a7d!important}
+body.v8-light-mode .police-log-item{background:#f4f8fb!important;border-color:rgba(31,67,96,.1)!important}
+body.v8-light-mode #new-report .report-field-card,body.v8-light-mode #leave .leave-form-block,body.v8-light-mode #test-management .test-manager-tab,body.v8-light-mode #leadership .form-group,body.v8-light-mode .weapon-rank,body.v8-light-mode .guide-step{background:#fff!important;color:#183149!important;border-color:rgba(31,67,96,.13)!important}
+body.v8-light-mode #new-report .report-field-card label,body.v8-light-mode #test-management .test-manager-dept,body.v8-light-mode .weapon-rank-top h4,body.v8-light-mode .guide-step h4{color:#35536b!important}
+.police-home-copy{flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+.police-home-hero h1{max-width:100%!important;overflow-wrap:normal!important;word-break:normal!important}
+.police-home-grid{align-items:start!important}
+.police-feature-card{align-self:start!important;width:100%!important}
+/* Custom cinematic banner created for this Poliția Română dashboard. */
+.sidebar-brand{background:linear-gradient(90deg,rgba(7,22,37,.93),rgba(7,22,37,.52)),url('/uploads/police-command-hero.webp') 68% center/cover!important}
+.police-home-hero{background:linear-gradient(90deg,rgba(5,19,32,.98) 0%,rgba(5,19,32,.84) 42%,rgba(5,19,32,.24) 100%),linear-gradient(0deg,rgba(3,14,24,.25),transparent 65%),url('/uploads/police-command-hero.webp') 58% center/cover!important}
+.police-feature-photo{background-image:linear-gradient(180deg,rgba(5,16,27,.25),rgba(5,16,27,.15) 35%,rgba(3,13,22,.86) 100%),url('/uploads/politia-secondary.jpg')!important;background-position:center,center 44%!important;background-size:cover!important}
+.police-feature-photo .police-feature-caption{position:relative;z-index:1!important}
+.sidebar-brand{grid-template-rows:auto auto!important;min-height:84px!important}
+.police-mark{grid-row:1/3!important}
+.sidebar-brand .department-name,.sidebar-brand .v5-brand-quote{display:none!important}
+.police-home-rank{width:max-content!important;max-width:100%!important;align-self:flex-start!important}
+.police-home-grid{align-items:stretch!important}
+.police-feature-card{display:flex!important;flex-direction:column!important;height:100%!important}
+.police-feature-photo{flex:1 1 auto!important;min-height:390px!important}
+@media(max-width:900px){.police-feature-photo{min-height:300px!important}}
+#activities .home-action-card{min-height:205px!important;height:auto!important;padding-bottom:36px!important}
+#activities .home-action-card p{display:block!important;overflow:visible!important;white-space:normal!important}
+.section-title h2{width:auto!important;max-width:none!important;white-space:nowrap!important;overflow:visible!important}
+@media(max-width:600px){#activities .home-action-card{min-height:165px!important;padding-bottom:31px!important}.section-title h2{white-space:normal!important}}
+
+/* Respectă ascunderea dinamică aplicată de JavaScript pentru roluri,
+   permisiuni și elemente care trebuie să rămână temporar invizibile. */
+body [style*="display: none"],body [style*="display:none"]{display:none!important}
